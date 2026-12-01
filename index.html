@@ -170,16 +170,18 @@ async function delFile(path,R){
   R=R||PR();
   try{const f=await gh(rp('/contents/'+path+'?ref='+R.b,R));await gh(rp('/contents/'+path,R),{method:'DELETE',body:JSON.stringify({message:'delete',sha:f.sha,branch:R.b})})}catch(e){}
 }
+const DG=(R,n,m)=>{if(R.P)(window.diag=window.diag||[]).push(n+'：'+m)};
+const diagHtml=()=>`<div class="mut" style="font-size:12px;line-height:1.8;margin:8px 0">${(window.diag||[]).map(esc).join('<br>')}</div>`;
 async function readRepo(R){
   if(admin){try{const f=await gh(rp('/contents/data/albums.json?ref='+R.b+'&_='+Date.now(),R));return JSON.parse(unb64(f.content))}catch(e){if(/404/.test(e.message))return{albums:[]};throw e}}
-  const f='data/albums.json',t=Date.now(),U=lines().map((l,i)=>({u:fill(l.t,R,f)+'?t='+t,i}));
-  if(R.P)U.unshift({u:f+'?t='+t,i:-1});
-  U.push({u:`https://api.github.com/repos/${R.o}/${R.r}/contents/${f}?ref=${R.b}`,h:{Accept:'application/vnd.github.raw+json'},i:-1});
+  const f='data/albums.json',t=Date.now(),U=lines().map((l,i)=>({u:fill(l.t,R,f)+'?t='+t,i,n:l.n}));
+  if(R.P){U.unshift({u:f+'?t='+t,i:-1,n:'本站'});window.diag=[]}
+  U.push({u:`https://api.github.com/repos/${R.o}/${R.r}/contents/${f}?ref=${R.b}`,h:{Accept:'application/vnd.github.raw+json'},i:-1,n:'GitHub API'});
   return new Promise((ok,no)=>{let best=null,n=0,tm,done=0;
     const fin=()=>{if(done)return;done=1;clearTimeout(tm);if(best){if(best.i>=0&&R.P&&ls.g('pc_line',null)===null)mi=best.i;ok(best.d)}else no(new Error('读不到相册数据。请确认仓库是公开的、Pages 已开启、并且已经建过相册；刚建好的话等 1–2 分钟再点重试'))};
     const sc=d=>[d.ts||0,(d.albums||[]).reduce((a,x)=>a+1+x.photos.length,0)],gt=(a,b)=>a[0]>b[0]||(a[0]===b[0]&&a[1]>b[1]);
-    U.forEach(x=>{const c=new AbortController();setTimeout(()=>c.abort(),8000);
-      fetch(x.u,{signal:c.signal,headers:x.h,cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject()).then(d=>{if(!d||!Array.isArray(d.albums))throw 0;if(!best||gt(sc(d),sc(best.d)))best={d,i:x.i};if(!tm)tm=setTimeout(fin,1800)}).catch(()=>{}).finally(()=>{if(++n===U.length)fin()})})});
+    U.forEach(x=>{const c=new AbortController(),t0=performance.now();setTimeout(()=>c.abort(),8000);
+      fetch(x.u,{signal:c.signal,headers:x.h,cache:'no-store'}).then(r=>{DG(R,x.n,r.ok?'成功 '+Math.round(performance.now()-t0)+'ms':'HTTP '+r.status);return r.ok?r.json():Promise.reject()}).then(d=>{if(!d||!Array.isArray(d.albums)){DG(R,x.n,'内容不是相册数据');throw 0}if(!best||gt(sc(d),sc(best.d)))best={d,i:x.i};if(!tm)tm=setTimeout(fin,1800)}).catch(e=>{if(e&&e.name)DG(R,x.n,e.name==='AbortError'?'超时':'连不上')}).finally(()=>{if(++n===U.length)fin()})})});
 }
 async function loadData(){await loadData0();paintLogo();paintHeader()}
 async function loadData0(){
@@ -291,7 +293,7 @@ async function render(){
     if(!cfg.owner&&!admin)return a.innerHTML='<p class="mut">还没有设置仓库，请点右上角「管理员」。</p>';
     const tb=admin?`<div class="row" style="margin-bottom:12px"><button class="p" onclick="newAlbum()">新建相册</button><button onclick="loadData().then(render)">刷新</button>${sortSel()}</div>`:`<div class="row" style="margin-bottom:12px">${sortSel()}</div>`;
     const cv=x=>{const c=x.photos.slice().sort((p,q)=>(q.r||0)-(p.r||0))[0];return c?im(c.t,'',x._R):'<div class="mut" style="padding:50px 0;text-align:center">空相册</div>'};
-    a.innerHTML=`${tb}${view.err?`<div class="card"><b style="color:var(--bad)">相册读取失败</b><p>${esc(view.err)}</p><button class="p" onclick="window.dl=0;render()">重试</button></div>`:''}<div class="albums">${sortAlbums(data.albums).map(x=>`<div class="card al" onclick="openAlbum('${x.id}')" style="padding:0">${cv(x)}${x.r?`<span class="rt">★${x.r}</span>`:''}<div><b>${esc(x.name)}</b><div class="mut">${x.photos.length} 张</div></div></div>`).join('')||(view.err?'':'<p class="mut">还没有相册。</p>')}</div><div class="card" id="usage" style="margin-top:14px"><span class="mut">正在读取占用…</span></div>`;showUsage();
+    a.innerHTML=`${tb}${view.err?`<div class="card"><b style="color:var(--bad)">相册读取失败</b><p>${esc(view.err)}</p>${diagHtml()}<button class="p" onclick="window.dl=0;render()">重试</button></div>`:''}<div class="albums">${sortAlbums(data.albums).map(x=>`<div class="card al" onclick="openAlbum('${x.id}')" style="padding:0">${cv(x)}${x.r?`<span class="rt">★${x.r}</span>`:''}<div><b>${esc(x.name)}</b><div class="mut">${x.photos.length} 张</div></div></div>`).join('')||(view.err?'':`<div class="card"><b>读到了数据，但里面没有相册</b><p class="mut">如果你确定建过相册，多半是读到了旧缓存，或相册保存时失败了。各线路读取情况：</p>${diagHtml()}</div>`)}</div><div class="card" id="usage" style="margin-top:14px"><span class="mut">正在读取占用…</span></div>`;showUsage();
   }catch(e){a.innerHTML=`<div class="card"><b style="color:var(--bad)">出错了</b><p>${esc(e.message)}</p></div>`}
 }
 function openAlbum(id){go({t:'album',id})}
