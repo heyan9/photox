@@ -1,6 +1,13 @@
 {
  "albums": [
   {
+   "id": "mx4qu5ng",
+   "name": "洋沙湖户外",
+   "photos": [],
+   "created": "2026-12-01T13:39:28.924Z",
+   "date": "2026-08-23"
+  },
+  {
    "id": "mx4qppu5",
    "name": "霸王茶姬",
    "photos": [
@@ -2329,7 +2336,7 @@
    "r": 4
   }
  ],
- "ts": 1796132325883,
+ "ts": 1796132368924,
  "logo": "data/logo-mx47hkqk.png",
  "repos": []
 }
