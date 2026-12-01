@@ -442,7 +442,7 @@ function setView(a){
 <div class="card"><h3>更多仓库</h3><p class="mut">仓库快满了，或想分开存放时在这里添加，每行一个：用户名/仓库名（可加 @分支）。仓库要公开，令牌也要勾选这些仓库的 Contents 读写。保存后访客会自动同步，新建相册时可以选存到哪个仓库。</p><textarea id="s_rs">${esc((data.repos||[]).join('\n'))}</textarea><div class="row" style="margin-top:12px"><button class="p" onclick="saveRepos()">保存仓库列表</button><button onclick="rebuild()">重建旧照片缩略图</button></div></div>
 <div class="card"><h3>仓库</h3>
 <label>用户名/仓库名</label><input id="s_rp" value="${esc(cfg.owner+'/'+cfg.repo)}"><label>分支</label><input id="s_b" value="${esc(cfg.branch)}">
-<div class="row" style="margin-top:12px"><button onclick="saveSet()">保存</button><button onclick="initRepo()">一键创建仓库并开启 Pages</button></div></div>
+<div class="row" style="margin-top:12px"><button onclick="saveSet()">保存</button><button onclick="checkPerm()">检测写入权限</button><button onclick="initRepo()">一键创建仓库并开启 Pages</button></div></div>
 <div class="card"><h3>图床</h3><p class="mut">默认存到 GitHub 仓库，读取走国内 CDN 镜像。图床失效时点「检测并一键切换」，会依次测试已配置的图床，自动选第一个能用的。已经存在失效图床上的旧图无法找回，需要重新上传。</p>
 <label>当前图床</label><select id="s_p"><option value="github">GitHub（默认）</option><option value="imgbb">ImgBB</option><option value="custom">自定义图床</option></select>
 <label>ImgBB API Key（在 api.imgbb.com 免费获取）</label><input id="s_ik" value="${esc(cfg.imgbbKey)}">
@@ -481,6 +481,11 @@ async function initRepo(){
   }catch(e){toast('失败：'+e.message,6000)}
 }
 
+async function checkPerm(){
+  const via=cfg.api&&sess&&admin?'Worker 里的 GH_TOKEN':'登录时填的令牌';
+  try{await putFile('data/.write-test',b64('ok'),'write test',PR());await delFile('data/.write-test',PR());toast('写入正常（走的是 '+via+'）',6000)}
+  catch(e){toast('写入失败（走的是 '+via+'）：'+e.message,9000)}
+}
 async function saveRepos(){
   try{data.repos=$('#s_rs').value.split('\n').map(t=>t.trim()).filter(Boolean);await saveData(RS[0]);await loadData();toast('已保存，共 '+RS.length+' 个仓库');render()}catch(e){toast('失败：'+e.message,4000)}
 }
