@@ -76,14 +76,19 @@ const blobB64=b=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.resul
 
 /* ===== GitHub API ===== */
 async function gh(path,opt={}){
-  const r=await fetch('https://api.github.com'+path,{...opt,headers:{Accept:'application/vnd.github+json',...(token?{Authorization:'Bearer '+token}:{}),...(opt.headers||{})}});
+  const r=await fetch('https://api.github.com'+path,{cache:'no-store',...opt,headers:{Accept:'application/vnd.github+json',...(token?{Authorization:'Bearer '+token}:{}),...(opt.headers||{})}});
   if(!r.ok){let m='';try{m=(await r.json()).message}catch(e){}throw new Error(r.status+' '+m)}
   return r.status===204?null:r.json();
 }
 const rp=p=>`/repos/${cfg.owner}/${cfg.repo}${p}`;
 async function putFile(path,b64c,msg){
-  let s;try{s=(await gh(rp('/contents/'+path+'?ref='+cfg.branch))).sha}catch(e){}
-  return gh(rp('/contents/'+path),{method:'PUT',body:JSON.stringify({message:msg,content:b64c,branch:cfg.branch,...(s?{sha:s}:{})})});
+  let err;
+  for(let i=0;i<4;i++){
+    let s;try{s=(await gh(rp('/contents/'+path+'?ref='+cfg.branch+'&_='+Date.now()))).sha}catch(e){}
+    try{return await gh(rp('/contents/'+path),{method:'PUT',body:JSON.stringify({message:msg,content:b64c,branch:cfg.branch,...(s?{sha:s}:{})})})}
+    catch(e){err=e;if(!/409|422/.test(e.message))throw e;await new Promise(r=>setTimeout(r,800*(i+1)))}
+  }
+  throw err;
 }
 async function delFile(path){
   try{const f=await gh(rp('/contents/'+path+'?ref='+cfg.branch));await gh(rp('/contents/'+path),{method:'DELETE',body:JSON.stringify({message:'delete',sha:f.sha,branch:cfg.branch})})}catch(e){}
