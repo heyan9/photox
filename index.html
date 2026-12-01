@@ -10,7 +10,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23056de8'/%3E%3Cpath d='M18 46c0-14 8-24 28-28-2 20-12 28-28 28z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="manifest" href='data:application/manifest+json,{"name":"何岩相册","short_name":"何岩","display":"standalone","start_url":".","background_color":"#ffffff","theme_color":"#056de8","icons":[{"src":"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%23056de8%27/%3E%3C/svg%3E","sizes":"any","type":"image/svg+xml"}]}'>
 <style>
-:root{--bg:#fff;--sf:rgba(255,255,255,.58);--ink:#121212;--mut:#76809a;--ln:rgba(5,109,232,.16);--ac:#056de8;--bad:#d93025;color-scheme:light;--glass:blur(18px) saturate(1.6)}
+:root{--bg:#fff;--sf:rgba(255,255,255,.58);--ink:#121212;--mut:#76809a;--ln:rgba(5,109,232,.16);--ac:#056de8;--bad:#056de8;color-scheme:light;--glass:blur(18px) saturate(1.6)}
 *{box-sizing:border-box}
 html,body{margin:0}
 body{background:#fff radial-gradient(700px 420px at 8% -8%,#cfe4ff,transparent 70%),radial-gradient(600px 460px at 100% 12%,#dcebff,transparent 70%),radial-gradient(520px 400px at 40% 105%,#e8f2ff,transparent 70%);background-attachment:fixed;color:var(--ink);font:15px/1.6 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);min-height:100vh}
@@ -54,7 +54,7 @@ button{transition:transform .12s,background .15s,box-shadow .2s}
 button:active{transform:scale(.96)}
 button.p{background:linear-gradient(135deg,#3b9bff,#056de8);box-shadow:0 4px 14px rgba(5,109,232,.35)}
 button.p:hover{background:linear-gradient(135deg,#2a8bff,#0559bd);transform:translateY(-1px)}
-button.d{border-color:rgba(217,48,37,.3)}button.d:hover{background:rgba(217,48,37,.08)}
+button.d{border-color:rgba(5,109,232,.3)}button.d:hover{background:rgba(5,109,232,.08)}
 h2,h3{margin:0 0 8px}h3{font-size:16px;padding-left:10px;border-left:3px solid var(--ac)}
 a{color:var(--ac)}
 input:focus,textarea:focus,select:focus{border-color:var(--ac);box-shadow:0 0 0 3px rgba(5,109,232,.15);outline:0}
@@ -100,15 +100,15 @@ header .chip{display:inline-flex;align-items:center;white-space:nowrap;text-deco
 header .chip:hover{transform:translateY(-2px);box-shadow:0 6px 14px rgba(0,0,0,.2)}
 header .c1{background:rgba(255,255,255,.22);color:#fff}header .c1:hover{background:rgba(255,255,255,.34)}
 header .c2{background:#ffd23f;color:#1a1400}header .c2:hover{background:#ffdc66}
-header .c3{background:#fff;color:#056de8}header .c3:hover{background:#ff6b4a;color:#fff}
-header .c4{background:#ff6b4a;color:#fff}header .c4:hover{background:#ff8264}
+header .c3{background:#fff;color:#056de8}header .c3:hover{background:#056de8;color:#fff}
+header .c4{background:linear-gradient(135deg,#3b9bff,#056de8);color:#fff}header .c4:hover{background:linear-gradient(135deg,#2a8bff,#0559bd)}
 header select.chip{appearance:none;-webkit-appearance:none;padding:7px 14px}header select option{color:#121212}
 header .ic{width:36px;height:36px;border-radius:50%;padding:0;min-height:0;background:rgba(255,255,255,.22);color:#fff;border:0;display:grid;place-items:center}
-.heart.on{background:#ff5d5d}
+.heart.on{background:#056de8}
 @media(max-width:640px){header{flex-wrap:wrap;padding:10px 12px;gap:8px}#logo{flex:1}#nv{order:3;flex:1 0 100%}header .chip{padding:7px 13px}}
 header{background:rgba(255,255,255,.75);-webkit-backdrop-filter:var(--glass);backdrop-filter:var(--glass);box-shadow:0 1px 0 var(--ln),0 8px 24px rgba(5,109,232,.06)}
 header .c1{background:rgba(5,109,232,.1);color:var(--ac)}header .c1:hover{background:rgba(5,109,232,.18)}
-header .c3{background:#fff;color:var(--ac);box-shadow:inset 0 0 0 1.5px rgba(5,109,232,.35)}header .c3:hover{background:#ff6b4a;color:#fff;box-shadow:none}
+header .c3{background:#fff;color:var(--ac);box-shadow:inset 0 0 0 1.5px rgba(5,109,232,.35)}header .c3:hover{background:#056de8;color:#fff;box-shadow:none}
 header .ic{background:rgba(5,109,232,.1);color:var(--ac)}
 header select.chip{color:var(--ac)}
 #hr{margin-left:auto}
@@ -118,7 +118,7 @@ header select.chip{color:var(--ac)}
 #lb button.p{background:linear-gradient(135deg,#3b9bff,#056de8);border-color:transparent;color:#fff}
 #lb .lt{font-size:12px;opacity:.85;align-self:center;margin-right:6px}
 #lbs{display:none;max-height:42vh;overflow:auto;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.12);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}#lbs.on{display:block}
-#lbs .ci{padding:6px 0;border-bottom:1px solid rgba(255,255,255,.12)}#lbs .ci span{opacity:.6;font-size:12px;margin:0 8px}#lbs .ci a{color:#ff9b91;font-size:12px}#lbs .ci p{margin:2px 0 0;word-break:break-word}
+#lbs .ci{padding:6px 0;border-bottom:1px solid rgba(255,255,255,.12)}#lbs .ci span{opacity:.6;font-size:12px;margin:0 8px}#lbs .ci a{color:#9cc9ff;font-size:12px}#lbs .ci p{margin:2px 0 0;word-break:break-word}
 #lbs input{background:rgba(255,255,255,.9);color:#121212}
 header .sbh{background:#ffd23f;color:#1a1400;font-size:12px;font-weight:700}header .sbh:hover{background:#ffdc66}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -383,7 +383,7 @@ function lb(i){
 function lbBar(){const p=list[cur],r=p.r||0,al=view.t==='album',S=SC[skey(p)],rs=S&&S.ratings?Object.values(S.ratings):[],avg=rs.length?rs.reduce((a,b)=>a+b,0)/rs.length:0,mine=S&&user&&S.ratings&&S.ratings[user.login]||0,star=(f,n,c)=>[1,2,3,4,5].map(k=>`<button onclick="${f}(${k})" style="color:${c}">${k<=n?'★':'☆'}</button>`).join('');
   $('#lbb').innerHTML=(admin?`<div class="stars"><span class="lt">管理员评分</span>${star('rate',r,'#ffd36b')}</div>`:(r?`<span class="lt" style="align-self:center">管理员评分 ★${r}</span>`:''))
    +(cfg.api?`<div class="stars"><span class="lt">访客评分 ${rs.length?avg.toFixed(1)+'（'+rs.length+'人）':'暂无'}</span>${star('rateMe',mine,'#8fd0ff')}</div><button onclick="togCm()">留言${S?'（'+(S.comments||[]).length+'）':''}</button>`:'')
-   +`<button class="p" onclick="dl()">下载</button>`+(admin&&al?'<button onclick="delPhoto()" style="color:#ff9b91">删除</button>':'')}
+   +`<button class="p" onclick="dl()">下载</button>`+(admin&&al?'<button onclick="delPhoto()" style="color:#9cc9ff">删除</button>':'')}
 const hideLb=()=>$('#lb').classList.remove('show'),closeLb=()=>history.state&&history.state.lb?history.back():hideLb();
 function rate(n){const p=list[cur];p.r=p.r===n?0:n;lbBar();const al=findAl(p);if(al)queueSave(al._R)}
 const lbn=d=>{snd('nav');lb((cur+d+list.length)%list.length)};
@@ -509,12 +509,20 @@ async function sendCm(){if(needLogin())return;const v=$('#cmi').value.trim();if(
 async function delCm(i){const p=list[cur],k=skey(p);try{SC[k]=await apiCall(`/c/${k}?repo=${repoOf(p)}&i=${i}`,{method:'DELETE'});cmRender();lbBar()}catch(e){toast('删除失败：'+e.message,4000)}}
 $('#lb').addEventListener('click',e=>{if(e.target.id==='lb'||e.target.id==='lbb')closeLb()});
 async function probe(){
-  const L=lines(),el=$('#ft');if(!L.length||!el)return;const i=mi%L.length;let ms=null,sv=cfg.api?null:undefined;
+  const L=lines(),el=$('#ft'),auto=ls.g('pc_line',null)===null;if(!L.length||!el)return;const i=mi%L.length;let ms=null,sv=cfg.api?null:undefined;
   const t0=performance.now();try{await fetch(fill(L[i].t,PR(),'data/albums.json')+'?p='+Date.now(),{cache:'no-store',signal:AbortSignal.timeout(6000)});ms=Math.round(performance.now()-t0)}catch(e){}
   if(cfg.api){const t1=performance.now();try{await fetch(cfg.api+'/ping',{cache:'no-store',signal:AbortSignal.timeout(6000)});sv=Math.round(performance.now()-t1)}catch(e){}}
-  const dot=v=>`<i style="color:${v==null?'#d93025':v<400?'#1aa260':v<1200?'#f5a623':'#d93025'}">●</i>`;
-  el.innerHTML=`${dot(ms)} 线路 ${esc(L[i].n)} ${ms==null?'不可用':ms+'ms'}`+(cfg.api?` &nbsp;·&nbsp; ${dot(sv)} 服务 ${sv==null?'不可用':sv+'ms'}`:'');
-  if(ms==null&&ls.g('pc_line',null)===null)mi++;
+  const dot=v=>`<i style="color:${v==null?'#9aa7bd':v<400?'#056de8':v<1200?'#6cb2ff':'#9aa7bd'}">●</i>`;
+  el.innerHTML=`${dot(ms)} 线路 ${esc(L[i].n)} ${ms==null?'不可用':ms+'ms'}${auto?'（自动最快）':''}`+(cfg.api?` &nbsp;·&nbsp; ${dot(sv)} 服务 ${sv==null?'不可用':sv+'ms'}`:'');
+  if(ms==null&&auto&&!window.stBusy)speedTest();
+}
+async function speedTest(){
+  if(ls.g('pc_line',null)!==null)return probe();
+  window.stBusy=1;const old=mi,L=lines(),R=PR();
+  const res=await Promise.all(L.map(async(l,i)=>{const t0=performance.now();try{const r=await fetch(fill(l.t,R,'data/albums.json')+'?s='+Date.now(),{cache:'no-store',signal:AbortSignal.timeout(5000)});if(!r.ok)return null;await r.arrayBuffer();return{i,ms:Math.round(performance.now()-t0)}}catch(e){return null}}));
+  const ok=res.filter(Boolean).sort((a,b)=>a.ms-b.ms);if(ok.length)mi=ok[0].i;
+  await probe();window.stBusy=0;
+  if(mi!==old&&!$('#lb').classList.contains('show')&&(view.t==='home'||view.t==='rank')&&!window.busy)render();
 }
 /* ===== 启动 ===== */
 $('#logo').onclick=()=>go({t:'home'});
@@ -523,7 +531,7 @@ $('#logo').onclick=()=>go({t:'home'});
 (async()=>{
   if(sess&&cfg.api){try{const me=await apiCall('/me');user={login:me.u};admin=!!me.a;if(admin)await loadData().catch(()=>{})}catch(e){sess='';ls.s('pc_st','')}}
   else if(token){try{await login(token);await loadData().catch(()=>{})}catch(e){token=''}}
-  setTimeout(probe,2500);setInterval(()=>{if(!document.hidden)probe()},30000);
+  speedTest();setInterval(()=>{if(!document.hidden)probe()},30000);
   render();
 })();
 </script>
