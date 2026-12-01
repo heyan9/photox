@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>何岩相册</title>
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#056de8">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23056de8'/%3E%3Cpath d='M18 46c0-14 8-24 28-28-2 20-12 28-28 28z' fill='%23fff'/%3E%3C/svg%3E">
@@ -89,26 +89,46 @@ img.ld{opacity:0;transition:opacity .45s}img.ld.ok{opacity:1}
  #lb .bar{gap:6px;padding:8px}#lb button{padding:8px 10px;font-size:13px}
  .grid .ph:hover,.al:hover{transform:none}
 }
+header{background:linear-gradient(120deg,#056de8,#2a8bff 60%,#4fa3ff);border-bottom:0;box-shadow:0 6px 24px rgba(5,109,232,.28);-webkit-backdrop-filter:none;backdrop-filter:none;gap:10px;padding:10px 16px}
+#logo{display:flex;align-items:center;flex:0 0 auto;cursor:pointer}
+#logo img{height:32px;max-width:170px;object-fit:contain;display:block}
+#logo .mk{width:34px;height:34px;border-radius:10px;background:#fff;display:grid;place-items:center;box-shadow:0 3px 10px rgba(0,0,0,.15)}
+#nv{flex:1;min-width:0;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;align-items:center;padding:3px 2px}
+#nv::-webkit-scrollbar{display:none}
+#hr{display:flex;gap:8px;align-items:center;flex:0 0 auto}
+header .chip{display:inline-flex;align-items:center;white-space:nowrap;text-decoration:none;font-size:14px;font-weight:600;border:0;border-radius:999px;padding:7px 15px;min-height:0;width:auto;cursor:pointer;-webkit-backdrop-filter:none;backdrop-filter:none;transition:transform .15s,box-shadow .2s,background .15s,color .15s}
+header .chip:hover{transform:translateY(-2px);box-shadow:0 6px 14px rgba(0,0,0,.2)}
+header .c1{background:rgba(255,255,255,.22);color:#fff}header .c1:hover{background:rgba(255,255,255,.34)}
+header .c2{background:#ffd23f;color:#1a1400}header .c2:hover{background:#ffdc66}
+header .c3{background:#fff;color:#056de8}header .c3:hover{background:#ff6b4a;color:#fff}
+header .c4{background:#ff6b4a;color:#fff}header .c4:hover{background:#ff8264}
+header select.chip{appearance:none;-webkit-appearance:none;padding:7px 14px}header select option{color:#121212}
+header .ic{width:36px;height:36px;border-radius:50%;padding:0;min-height:0;background:rgba(255,255,255,.22);color:#fff;border:0;display:grid;place-items:center}
+.heart.on{background:#ff5d5d}
+@media(max-width:640px){header{flex-wrap:wrap;padding:10px 12px;gap:8px}#logo{flex:1}#nv{order:3;flex:1 0 100%}header .chip{padding:7px 13px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<header><b id="logo">何岩相册</b><span id="hr" class="row"></span></header>
+<header><div id="logo"></div><nav id="nv"></nav><span id="hr"></span></header>
 <main id="app"></main>
 <div id="lb"><div class="img"><img id="lbi" alt=""></div><div class="bar" id="lbb"></div></div>
 <div id="toast"></div>
 <script>
 /* ===== 默认配置：部署后改这里，访客打开就不用再设置 ===== */
 const DEFAULTS={owner:'heyan9',repo:'photox',branch:'main'};
-const MIRRORS=['https://fastly.jsdelivr.net','https://gcore.jsdelivr.net','https://testingcf.jsdelivr.net','https://cdn.jsdelivr.net'];
+const DEFLINES=['Fastly|https://fastly.jsdelivr.net/gh/{o}/{r}@{b}/{p}','Gcore|https://gcore.jsdelivr.net/gh/{o}/{r}@{b}/{p}','Cloudflare|https://testingcf.jsdelivr.net/gh/{o}/{r}@{b}/{p}','Quantil|https://quantil.jsdelivr.net/gh/{o}/{r}@{b}/{p}','jsDelivr|https://cdn.jsdelivr.net/gh/{o}/{r}@{b}/{p}','OriginFastly|https://originfastly.jsdelivr.net/gh/{o}/{r}@{b}/{p}','Statically|https://cdn.statically.io/gh/{o}/{r}/{b}/{p}','GitHub Pages|https://{o}.github.io/{r}/{p}','GitHub Raw|https://raw.githubusercontent.com/{o}/{r}/{b}/{p}','代理 ghfast|https://ghfast.top/https://raw.githubusercontent.com/{o}/{r}/{b}/{p}','代理 gh-proxy|https://gh-proxy.com/https://raw.githubusercontent.com/{o}/{r}/{b}/{p}'].join('\n');
+const DEFLINKS=[{n:'姿势参考',u:'https://heyan9.github.io/posep/'}];
 
 const $=s=>document.querySelector(s);
 const ls={g:(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},s:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const q=new URLSearchParams(location.search);
-let cfg={...DEFAULTS,provider:'github',imgbbKey:'',custom:{url:'',field:'file',headers:'{}',path:'data.url'},mirrors:MIRRORS.join('\n'),...ls.g('pc_cfg',{})};
+let cfg={...DEFAULTS,provider:'github',imgbbKey:'',custom:{url:'',field:'file',headers:'{}',path:'data.url'},lines:DEFLINES,...ls.g('pc_cfg',{})};
 if(q.get('repo')){const[o,r]=q.get('repo').split('/');cfg.owner=o;cfg.repo=r;if(q.get('b'))cfg.branch=q.get('b');ls.s('pc_cfg',cfg)}
 let token=ls.g('pc_token',''),admin=false,user=null,data={albums:[]},sha=null,mi=0,view={t:'home'},list=[],cur=0;
-const mirrors=()=>cfg.mirrors.split('\n').map(s=>s.trim()).filter(Boolean);
+const lines=()=>cfg.lines.split('\n').map(x=>x.trim()).filter(Boolean).map(x=>{const i=x.indexOf('|');return i>0&&!/^https?:/.test(x.slice(0,i))?{n:x.slice(0,i),t:x.slice(i+1)}:{n:'线路',t:x}});
+const fill=(t,R,p)=>t.replace('{o}',R.o).replace('{r}',R.r).replace('{b}',R.b).replace('{p}',p);
+mi=ls.g('pc_line',null)??0;
 const save=()=>ls.s('pc_cfg',cfg);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function toast(m,ms=2600){if(/失败|错|无效|不对/.test(m))snd('err');const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(toast.i);toast.i=setTimeout(()=>t.style.display='none',ms)}
@@ -152,29 +172,44 @@ async function delFile(path,R){
 }
 async function readRepo(R){
   if(admin){try{const f=await gh(rp('/contents/data/albums.json?ref='+R.b+'&_='+Date.now(),R));return JSON.parse(unb64(f.content))}catch(e){if(/404/.test(e.message))return{albums:[]};throw e}}
-  const t=Date.now(),f='data/albums.json',
-  U=[...(R.P?[{u:f+'?t='+t}]:[]),{u:`https://${R.o}.github.io/${R.r}/${f}?t=${t}`},...mirrors().map(m=>({u:`${m}/gh/${R.o}/${R.r}@${R.b}/${f}?t=${t}`})),{u:`https://raw.githubusercontent.com/${R.o}/${R.r}/${R.b}/${f}`},{u:`https://api.github.com/repos/${R.o}/${R.r}/contents/${f}?ref=${R.b}`,h:{Accept:'application/vnd.github.raw+json'}}];
-  const one=x=>new Promise((ok,no)=>{const c=new AbortController();setTimeout(()=>{c.abort();no()},8000);fetch(x.u,{signal:c.signal,headers:x.h,cache:'no-store'}).then(r=>r.ok?r.json():no()).then(ok,no)});
-  return Promise.any(U.map(one)).catch(()=>{throw new Error('读不到相册数据。请确认仓库是公开的、Pages 已开启、并且已经建过相册；刚建好的话等 1–2 分钟再点重试')});
+  const f='data/albums.json',t=Date.now(),U=lines().map((l,i)=>({u:fill(l.t,R,f)+'?t='+t,i}));
+  if(R.P)U.unshift({u:f+'?t='+t,i:-1});
+  U.push({u:`https://api.github.com/repos/${R.o}/${R.r}/contents/${f}?ref=${R.b}`,h:{Accept:'application/vnd.github.raw+json'},i:-1});
+  return new Promise((ok,no)=>{let best=null,n=0,tm,done=0;
+    const fin=()=>{if(done)return;done=1;clearTimeout(tm);if(best){if(best.i>=0&&R.P&&ls.g('pc_line',null)===null)mi=best.i;ok(best.d)}else no(new Error('读不到相册数据。请确认仓库是公开的、Pages 已开启、并且已经建过相册；刚建好的话等 1–2 分钟再点重试'))};
+    const sc=d=>[d.ts||0,(d.albums||[]).reduce((a,x)=>a+1+x.photos.length,0)],gt=(a,b)=>a[0]>b[0]||(a[0]===b[0]&&a[1]>b[1]);
+    U.forEach(x=>{const c=new AbortController();setTimeout(()=>c.abort(),8000);
+      fetch(x.u,{signal:c.signal,headers:x.h,cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject()).then(d=>{if(!d||!Array.isArray(d.albums))throw 0;if(!best||gt(sc(d),sc(best.d)))best={d,i:x.i};if(!tm)tm=setTimeout(fin,1800)}).catch(()=>{}).finally(()=>{if(++n===U.length)fin()})})});
 }
-async function loadData(){await loadData0();paintLogo()}
+async function loadData(){await loadData0();paintLogo();paintHeader()}
 async function loadData0(){
   const P=pri();RS=[P];const m=await readRepo(P);
-  data={albums:[],logo:m.logo||'',repos:m.repos||[]};
+  data={albums:[],logo:m.logo||'',repos:m.repos||[],links:m.links};
   const add=(R,m)=>(m.albums||[]).forEach(a=>{a._R=R;data.albums.push(a)});add(P,m);
   for(const t of data.repos){try{const R=parseR(t),mm=await readRepo(R);RS.push(R);add(R,mm)}catch(e){toast('仓库 '+t+' 读取失败，已跳过',3500)}}
 }
 async function saveData(R){
-  R=R||PR();const o={albums:data.albums.filter(a=>a._R===R)};if(R===RS[0]||R.P){o.logo=data.logo;o.repos=data.repos}
+  R=R||PR();const o={albums:data.albums.filter(a=>a._R===R)};o.ts=Date.now();if(R===RS[0]||R.P){o.logo=data.logo;o.repos=data.repos;o.links=data.links}
   await putFile('data/albums.json',b64(JSON.stringify(o,(k,v)=>k[0]==='_'?undefined:v,1)),'update albums',R);
 }
 function paintLogo(){const el=$('#logo');if(!el)return;
-  if(data.logo){el.innerHTML=`<img data-u="${esc(data.logo)}" src="${esc(pu(data.logo))}" onerror="imgFail(this)" alt="何岩相册">`;const ic=document.querySelector('link[rel=icon]');if(ic)ic.href=pu(data.logo)}else el.textContent='何岩相册'}
-function pu(u,R){R=R||PR();return /^https?:/.test(u)?u:`${mirrors()[mi%mirrors().length]}/gh/${R.o}/${R.r}@${R.b}/${u}`}
-function imgFail(el){ // 先换镜像，最后回退到 github.io 本站
-  const ms=mirrors(),u=el.dataset.u;if(/^https?:/.test(u))return;
+  el.innerHTML=data.logo?`<img data-u="${esc(data.logo)}" src="${esc(pu(data.logo))}" onerror="imgFail(this)" alt="">`:'<span class="mk"><svg viewBox="0 0 64 64" width="22" height="22"><path d="M14 50c0-18 10-30 36-36-2 26-14 36-36 36z" fill="#056de8"/></svg></span>';
+  const ic=document.querySelector('link[rel=icon]');if(ic&&data.logo)ic.href=pu(data.logo)}
+function paintHeader(){
+  const sel=ls.g('pc_line',null);
+  $('#nv').innerHTML=`<button class="chip c1" onclick="go({t:'home'})">首页</button><button class="chip c2" onclick="go({t:'rank'})">评分榜</button>`+(data.links||DEFLINKS).map(l=>`<a class="chip c3" href="${esc(l.u)}" target="_blank" rel="noopener">${esc(l.n)}</a>`).join('')+`<select class="chip c1" onchange="setLine(this.value)" title="线路"><option value="auto">线路：自动</option>${lines().map((l,i)=>`<option value="${i}"${sel===i?' selected':''}>${esc(l.n)}</option>`).join('')}</select>`;
+  $('#hr').innerHTML=`<button class="ic" onclick="togSnd()" aria-label="音效">${ls.g('pc_mute',false)?'🔇':'🔊'}</button>`+(admin?`<button class="chip c4" onclick="go({t:'set'})">设置</button><button class="chip c1" onclick="logout()">退出</button>`:`<button class="chip c4" onclick="go({t:'login'})">管理员</button>`);
+}
+function setLine(v){ls.s('pc_line',v==='auto'?null:+v);mi=v==='auto'?0:+v;render()}
+async function saveLinks(){
+  data.links=$('#s_lk').value.split('\n').map(x=>x.trim()).filter(Boolean).map(x=>{const i=x.indexOf('|');return{n:x.slice(0,i).trim(),u:x.slice(i+1).trim()}}).filter(l=>l.n&&/^https?:\/\//.test(l.u));
+  try{await saveData(RS[0]);paintHeader();toast('链接已保存')}catch(e){toast('失败：'+e.message,4000)}
+}
+function pu(u,R){R=R||PR();if(/^https?:/.test(u))return u;const L=lines();return fill(L[mi%L.length].t,R,u)}
+function imgFail(el){
+  const L=lines(),u=el.dataset.u;if(/^https?:/.test(u)||!L.length)return;
   const n=+el.dataset.n||0,R=RS[+el.dataset.r||0]||PR();el.dataset.n=n+1;
-  if(n<ms.length){mi++;el.src=pu(u,R)}else if(n===ms.length)el.src=`https://${R.o}.github.io/${R.r}/${u}`;
+  if(n<L.length){mi++;el.src=pu(u,R)}
 }
 const im=(u,cls='',R)=>`<img loading="lazy" class="ld ${cls}" onload="this.classList.add('ok')" data-u="${esc(u)}" data-r="${Math.max(0,RS.indexOf(R))}" src="${esc(pu(u,R))}" onerror="imgFail(this)" alt="">`;
 
@@ -234,11 +269,15 @@ async function login(tk){
 function logout(){token='';admin=false;user=null;ls.s('pc_token','');go({t:'home'})}
 
 /* ===== 视图 ===== */
-function go(v){view=v;render()}
+const goBack=()=>history.state&&history.state.n>0?history.back():go({t:'home'},true);
+function go(v,replace){view=v;const st={t:v.t,id:v.id,n:(history.state&&history.state.n||0)+(replace?0:1)},h='#'+v.t+(v.id?'/'+v.id:'');
+  try{replace?history.replaceState(st,'',h):history.pushState(st,'',h)}catch(e){}scrollTo(0,0);render()}
+onpopstate=e=>{const st=e.state;if(!st)return;if(!st.lb)hideLb();if(st.lb)return;if(st.t!==view.t||st.id!==view.id){view={t:st.t,id:st.id};render()}};
 async function render(){
-  $('#hr').innerHTML=`<button onclick="go({t:'rank'})">评分榜</button><button onclick="togSnd()" aria-label="音效">${ls.g('pc_mute',false)?'🔇':'🔊'}</button>`+(admin?`<button onclick="go({t:'set'})">设置</button><button onclick="logout()">退出</button>`:`<button onclick="go({t:'login'})">管理员</button>`);
+  paintHeader();
   const a=$('#app');
   try{
+    if(!admin&&!window.dl&&cfg.owner&&view.t!=='login'){a.innerHTML='<p class="mut">加载中…</p>';await loadData().then(()=>{window.dl=1;view.err=''}).catch(e=>{view.err=e.message});paintHeader()}
     if(view.t==='login')return a.innerHTML=`<div class="card"><h3>用 GitHub 账号登录</h3>
 <p class="mut">没有账号先去 <a href="https://github.com/signup" target="_blank" rel="noopener">github.com/signup</a> 注册。然后到 Settings → Developer settings → Fine-grained tokens 生成令牌（Repository 权限选 Contents: Read and write，Administration 选 Read and write 可用于新建仓库）。令牌只保存在这台设备的浏览器里。</p>
 <label>访问令牌</label><input id="tk" type="password" placeholder="github_pat_..." autocomplete="off">
@@ -249,11 +288,10 @@ async function render(){
     if(view.t==='album')return albumView(a);
     if(view.t==='rank')return rankView(a);
     // home
-    if(!admin&&!window.dl){if(cfg.owner){a.innerHTML='<p class="mut">加载中…</p>';await loadData().then(()=>{window.dl=1;view.err=''}).catch(e=>{view.err=e.message})}}
-    if(!cfg.owner&&!admin)return a.innerHTML='<div class="hero"><h1>何岩相册</h1><p class="mut">还没有设置仓库，请点右上角「管理员」。</p></div>';
-    const tb=admin?`<div class="row" style="margin-bottom:12px"><button class="p" onclick="newAlbum()">新建相册</button><button onclick="loadData().then(render)">刷新</button>${sortSel()}</div>`:`<div class="hero"><h1>何岩相册</h1></div><div class="row" style="margin-bottom:12px">${sortSel()}</div>`;
+    if(!cfg.owner&&!admin)return a.innerHTML='<p class="mut">还没有设置仓库，请点右上角「管理员」。</p>';
+    const tb=admin?`<div class="row" style="margin-bottom:12px"><button class="p" onclick="newAlbum()">新建相册</button><button onclick="loadData().then(render)">刷新</button>${sortSel()}</div>`:`<div class="row" style="margin-bottom:12px">${sortSel()}</div>`;
     const cv=x=>{const c=x.photos.slice().sort((p,q)=>(q.r||0)-(p.r||0))[0];return c?im(c.t,'',x._R):'<div class="mut" style="padding:50px 0;text-align:center">空相册</div>'};
-    a.innerHTML=`${tb}${view.err?`<div class="card"><b style="color:var(--bad)">相册读取失败</b><p>${esc(view.err)}</p><button class="p" onclick="window.dl=0;go({t:'home'})">重试</button></div>`:''}<div class="albums">${sortAlbums(data.albums).map(x=>`<div class="card al" onclick="openAlbum('${x.id}')" style="padding:0">${cv(x)}${x.r?`<span class="rt">★${x.r}</span>`:''}<div><b>${esc(x.name)}</b><div class="mut">${x.photos.length} 张</div></div></div>`).join('')||(view.err?'':'<p class="mut">还没有相册。</p>')}</div><div class="card" id="usage" style="margin-top:14px"><span class="mut">正在读取占用…</span></div>`;showUsage();
+    a.innerHTML=`${tb}${view.err?`<div class="card"><b style="color:var(--bad)">相册读取失败</b><p>${esc(view.err)}</p><button class="p" onclick="window.dl=0;render()">重试</button></div>`:''}<div class="albums">${sortAlbums(data.albums).map(x=>`<div class="card al" onclick="openAlbum('${x.id}')" style="padding:0">${cv(x)}${x.r?`<span class="rt">★${x.r}</span>`:''}<div><b>${esc(x.name)}</b><div class="mut">${x.photos.length} 张</div></div></div>`).join('')||(view.err?'':'<p class="mut">还没有相册。</p>')}</div><div class="card" id="usage" style="margin-top:14px"><span class="mut">正在读取占用…</span></div>`;showUsage();
   }catch(e){a.innerHTML=`<div class="card"><b style="color:var(--bad)">出错了</b><p>${esc(e.message)}</p></div>`}
 }
 function openAlbum(id){go({t:'album',id})}
@@ -268,7 +306,7 @@ function albumView(a){
   const al=data.albums.find(x=>x.id===view.id);if(!al)return go({t:'home'});
   window.upOpen=false;window.curAl=al;
   const pk=new Set(ls.g('pk_'+al.id,[]));list=sortPhotos(al.photos);
-  a.innerHTML=`<div class="row" style="margin-bottom:10px"><button onclick="go({t:'home'})">返回</button><h2 style="margin:0;flex:1;min-width:120px">${esc(al.name)}</h2><span id="ar">${stars(al.r||0,'rateAl')}</span></div>
+  a.innerHTML=`<div class="row" style="margin-bottom:10px"><button onclick="goBack()">返回</button><h2 style="margin:0;flex:1;min-width:120px">${esc(al.name)}</h2><span id="ar">${stars(al.r||0,'rateAl')}</span></div>
 <div class="row" style="margin-bottom:12px"><span class="mut">${al.photos.length} 张 · 已选 <b id="pc">${pk.size}</b></span>${sortSel()}<button onclick="copyPicks('${al.id}')">复制选片清单</button>${admin?`<button class="p" onclick="togUp()">上传照片</button><button onclick="renameAlbum('${al.id}')">改名</button><button class="d" onclick="delAlbum('${al.id}')">删除相册</button>`:''}</div>
 ${admin?`<div class="card" id="upbox" style="display:none"><div id="dz"><input type="file" id="fi" accept="image/*" multiple hidden><b>把图片拖到这里</b>，或 <a href="#" id="pick">点击选择</a>，或直接按 Ctrl+V 粘贴</div><div class="bar2"><i id="pb"></i></div><div class="mut" id="ps"></div></div>`:''}
 <div class="grid">${list.map((p,i)=>`<div class="ph" onclick="lb(${i})">${im(p.t,'',al._R)}${p.r?`<span class="rt">★${p.r}</span>`:''}<button class="heart ${pk.has(p.n)?'on':''}" onclick="event.stopPropagation();heart('${al.id}',${i},this)">${pk.has(p.n)?'♥ 已选':'♡'}</button></div>`).join('')||'<p class="mut">这个相册还没有照片。</p>'}</div>`;
@@ -284,7 +322,7 @@ function rateAl(n){const al=window.curAl;al.r=al.r===n?0:n;$('#ar').innerHTML=st
 function rankView(a){
   const it=[];data.albums.forEach(al=>al.photos.forEach((p,i)=>{if(p.r>0)it.push({p,al,i})}));
   it.sort((x,y)=>y.p.r-x.p.r||(y.p.d||0)-(x.p.d||0)||y.i-x.i);it.length=Math.min(it.length,200);list=it.map(x=>x.p);
-  a.innerHTML=`<div class="row" style="margin-bottom:12px"><button onclick="go({t:'home'})">返回</button><h2 style="margin:0;flex:1">评分榜</h2><span class="mut">共 ${it.length} 张</span></div><div class="grid">${it.map((x,k)=>`<div class="ph" onclick="lb(${k})">${im(x.p.t,'',x.al._R)}<span class="rt">#${k+1} ★${x.p.r}</span><div class="mut cap">${esc(x.al.name)}</div></div>`).join('')||'<p class="mut">还没有评分的照片。管理员在大图里给照片打星后会出现在这里。</p>'}</div>`;
+  a.innerHTML=`<div class="row" style="margin-bottom:12px"><button onclick="goBack()">返回</button><h2 style="margin:0;flex:1">评分榜</h2><span class="mut">共 ${it.length} 张</span></div><div class="grid">${it.map((x,k)=>`<div class="ph" onclick="lb(${k})">${im(x.p.t,'',x.al._R)}<span class="rt">#${k+1} ★${x.p.r}</span><div class="mut cap">${esc(x.al.name)}</div></div>`).join('')||'<p class="mut">还没有评分的照片。管理员在大图里给照片打星后会出现在这里。</p>'}</div>`;
 }
 async function doUpload(al,fs){
   if(!admin)return;
@@ -303,7 +341,7 @@ async function doUpload(al,fs){
   if(ok){try{await saveData(al._R);purge();snd('ok');toast(`已上传 ${ok} 张`)}catch(e){toast('保存相册索引失败：'+e.message,5000)}}
   window.busy=0;render();
 }
-function purge(){mirrors().slice(0,1).forEach(m=>{const h=new URL(m).hostname.replace(/^(fastly|gcore|testingcf)\./,'cdn.');fetch(`https://purge.jsdelivr.net/gh/${cfg.owner}/${cfg.repo}@${cfg.branch}/data/albums.json`,{mode:'no-cors'}).catch(()=>{})})}
+function purge(){fetch(`https://purge.jsdelivr.net/gh/${cfg.owner}/${cfg.repo}@${cfg.branch}/data/albums.json`,{mode:'no-cors'}).catch(()=>{})}
 async function renameAlbum(id){const al=data.albums.find(x=>x.id===id),n=prompt('新名称',al.name);if(n){al.name=n;await saveData(al._R);render()}}
 async function delAlbum(id){
   const al=data.albums.find(x=>x.id===id);if(!confirm(`删除「${al.name}」及其 ${al.photos.length} 张照片？不可恢复`))return;
@@ -316,12 +354,12 @@ function heart(id,i,el){
 }
 function copyPicks(id){const s=ls.g('pk_'+id,[]).join('\n');if(!s)return toast('还没有选片');navigator.clipboard.writeText(s).then(()=>toast('已复制，发给摄影师即可'),()=>prompt('复制下面的清单',s))}
 function lb(i){
-  cur=i;const p=list[i],im2=$('#lbi'),R=(findAl(p)||{})._R||PR();$('#lb').classList.add('show');Z={s:1,x:0,y:0};zap();
+  cur=i;const p=list[i],im2=$('#lbi'),R=(findAl(p)||{})._R||PR();$('#lb').classList.add('show');if(!(history.state&&history.state.lb))history.pushState({...(history.state||{}),lb:1},'');Z={s:1,x:0,y:0};zap();
   im2.dataset.u=p.u;im2.dataset.n=0;im2.dataset.r=Math.max(0,RS.indexOf(R));im2.src=pu(p.u,R);im2.onerror=function(){imgFail(this)};lbBar();
 }
 function lbBar(){const p=list[cur],r=p.r||0,al=view.t==='album';
   $('#lbb').innerHTML=`${admin?`<div class="stars">${[1,2,3,4,5].map(n=>`<button onclick="rate(${n})" style="color:#ffd36b">${n<=r?'★':'☆'}</button>`).join('')}</div>`:(r?`<span style="color:#ffd36b;align-self:center">★${r}</span>`:'')}<button onclick="lbn(-1)">上一张</button><span style="align-self:center;opacity:.7">${cur+1}/${list.length}</span><button onclick="lbn(1)">下一张</button>${al?'<button onclick="heartLb()">选 / 取消</button>':''}<button onclick="dl()">下载</button>${admin&&al?'<button onclick="delPhoto()" style="color:#ff9b91">删除</button>':''}<button onclick="closeLb()">关闭</button>`}
-const closeLb=()=>$('#lb').classList.remove('show');
+const hideLb=()=>$('#lb').classList.remove('show'),closeLb=()=>history.state&&history.state.lb?history.back():hideLb();
 function rate(n){const p=list[cur];p.r=p.r===n?0:n;lbBar();const al=findAl(p);if(al)queueSave(al._R)}
 const lbn=d=>{snd('nav');lb((cur+d+list.length)%list.length)};
 function heartLb(){const el=document.querySelectorAll('.heart')[cur];if(el)heart(view.id,cur,el)}
@@ -330,7 +368,7 @@ async function delPhoto(){
   for(const f of[p.u,p.t])if(!/^https?:/.test(f))await delFile(f,al._R);
   al.photos.splice(al.photos.indexOf(p),1);await saveData(al._R);closeLb();render();
 }
-document.addEventListener('keydown',e=>{if(!$('#lb').classList.contains('show'))return;if(e.key==='ArrowRight')lbn(1);if(e.key==='ArrowLeft')lbn(-1);if(e.key==='Escape')$('#lb').classList.remove('show')});
+document.addEventListener('keydown',e=>{if(!$('#lb').classList.contains('show'))return;if(e.key==='ArrowRight')lbn(1);if(e.key==='ArrowLeft')lbn(-1);if(e.key==='Escape')closeLb()});
 
 /* ===== 设置（管理员） ===== */
 function setView(a){
@@ -347,8 +385,9 @@ function setView(a){
 <label>请求头（JSON，可留空）</label><input id="s_ch" value="${esc(cfg.custom.headers)}">
 <label>返回 JSON 中图片地址的路径</label><input id="s_cp" value="${esc(cfg.custom.path)}">
 <div class="row" style="margin-top:12px"><button class="p" onclick="saveSet()">保存</button><button onclick="autoFix()">检测并一键切换</button><button class="d" onclick="resetStore()">重置为 GitHub</button></div><div id="st" class="mut"></div></div>
-<div class="card"><h3>国内加速镜像（每行一个，失效会自动换下一个）</h3><textarea id="s_m">${esc(cfg.mirrors)}</textarea>
-<div class="row" style="margin-top:12px"><button onclick="saveSet()">保存</button><button onclick="cfg.mirrors=MIRRORS.join('\\n');save();render()">恢复默认镜像</button></div></div>
+<div class="card"><h3>加速线路</h3><p class="mut">每行一个：名称|地址模板，模板里 {o}=用户名 {r}=仓库 {b}=分支 {p}=文件路径。访客可在顶部切换线路，默认自动选最快的，失效会自动换下一条。「代理」类是第三方服务，不保证长期可用，可以自己删改。</p><textarea id="s_m" style="min-height:160px">${esc(cfg.lines)}</textarea>
+<div class="row" style="margin-top:12px"><button class="p" onclick="saveSet()">保存</button><button onclick="cfg.lines=DEFLINES;save();render()">恢复默认线路</button></div></div>
+<div class="card"><h3>顶部导航链接</h3><p class="mut">每行一个：名称|网址，显示在顶部的彩色按钮里，所有访客可见。</p><textarea id="s_lk">${esc((data.links||DEFLINKS).map(l=>l.n+'|'+l.u).join('\n'))}</textarea><div class="row" style="margin-top:12px"><button class="p" onclick="saveLinks()">保存链接</button></div></div>
 <div class="card"><h3>分享</h3><p class="mut">把这个链接发给别人，对方打开就能看到全部相册，不需要登录。</p><input readonly value="${esc(shareLink())}" onclick="this.select()"></div>`;
   $('#s_p').value=cfg.provider;
 }
@@ -356,7 +395,7 @@ function saveSet(){
   const[o,r]=$('#s_rp').value.split('/');cfg.owner=(o||'').trim();cfg.repo=(r||'').trim();cfg.branch=$('#s_b').value.trim()||'main';
   cfg.provider=$('#s_p').value;cfg.imgbbKey=$('#s_ik').value.trim();
   cfg.custom={url:$('#s_cu').value.trim(),field:$('#s_cf').value.trim(),headers:$('#s_ch').value.trim()||'{}',path:$('#s_cp').value.trim()};
-  cfg.mirrors=$('#s_m').value;save();toast('已保存');
+  cfg.lines=$('#s_m').value;save();toast('已保存');
 }
 async function autoFix(){
   if($('#s_p'))saveSet();
@@ -430,6 +469,7 @@ addEventListener('drop',e=>{e.preventDefault();if(admin&&view.t==='album'&&windo
 addEventListener('paste',e=>{if(!admin||view.t!=='album'||!window.upOpen||/INPUT|TEXTAREA/.test(e.target.tagName))return;const fs=[...(e.clipboardData?.files||[])];if(fs.length){e.preventDefault();doUpload(curAl,fs)}});
 /* ===== 启动 ===== */
 $('#logo').onclick=()=>go({t:'home'});
+{const m=location.hash.match(/^#(album|rank)(?:\/(.+))?$/);view=m?{t:m[1],id:m[2]}:{t:'home'};history.replaceState({t:view.t,id:view.id,n:0},'')}
 (async()=>{
   if(token){try{await login(token);await loadData().catch(()=>{})}catch(e){token=''}}
   render();
