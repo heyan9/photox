@@ -1347,7 +1347,8 @@
     {
      "n": "DSC09377.JPG",
      "u": "photos/mx47kg4x/mx48ramv9cf.jpg",
-     "t": "photos/mx47kg4x/mx48ramv9cf_t.jpg"
+     "t": "photos/mx47kg4x/mx48ramv9cf_t.jpg",
+     "r": 2
     },
     {
      "n": "DSC09378.JPG",
@@ -2055,7 +2056,7 @@
    "created": "2026-12-01T03:02:34.751Z"
   }
  ],
- "ts": 1796130404331,
+ "ts": 1796130411723,
  "logo": "data/logo-mx47hkqk.png",
  "repos": []
 }
