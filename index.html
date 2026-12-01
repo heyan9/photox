@@ -113,18 +113,26 @@ header .ic{background:rgba(5,109,232,.1);color:var(--ac)}
 header select.chip{color:var(--ac)}
 #hr{margin-left:auto}
 .albums>.card:not(.al),.albums>p{column-span:all}
+.sb{margin-left:auto;width:46px;height:46px;border-radius:50%;padding:0;font-size:12px;font-weight:700;display:grid;place-items:center;background:linear-gradient(135deg,#fff,#e8f2ff);color:var(--ac);box-shadow:0 4px 14px rgba(5,109,232,.2)}
+#ft{text-align:center;color:var(--mut);font-size:12px;padding:18px 12px calc(26px + env(safe-area-inset-bottom))}#ft i{font-style:normal}
+#lb button.p{background:linear-gradient(135deg,#3b9bff,#056de8);border-color:transparent;color:#fff}
+#lb .lt{font-size:12px;opacity:.85;align-self:center;margin-right:6px}
+#lbs{display:none;max-height:42vh;overflow:auto;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.12);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}#lbs.on{display:block}
+#lbs .ci{padding:6px 0;border-bottom:1px solid rgba(255,255,255,.12)}#lbs .ci span{opacity:.6;font-size:12px;margin:0 8px}#lbs .ci a{color:#ff9b91;font-size:12px}#lbs .ci p{margin:2px 0 0;word-break:break-word}
+#lbs input{background:rgba(255,255,255,.9);color:#121212}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <header><div id="logo"></div><nav id="nv"></nav><span id="hr"></span></header>
 <main id="app"></main>
-<div id="lb"><div class="img"><img id="lbi" alt=""></div><div class="bar" id="lbb"></div></div>
+<footer id="ft"></footer>
+<div id="lb"><div class="img"><img id="lbi" alt=""></div><div class="bar" id="lbb"></div><div id="lbs"></div></div>
 <div id="toast"></div>
 <script>
 /* ===== 默认配置：部署后改这里，访客打开就不用再设置 ===== */
-const DEFAULTS={owner:'heyan9',repo:'photox',branch:'main'};
-const DEFLINES=['Fastly|https://fastly.jsdelivr.net/gh/{o}/{r}@{b}/{p}','Gcore|https://gcore.jsdelivr.net/gh/{o}/{r}@{b}/{p}','Cloudflare|https://testingcf.jsdelivr.net/gh/{o}/{r}@{b}/{p}','Quantil|https://quantil.jsdelivr.net/gh/{o}/{r}@{b}/{p}','jsDelivr|https://cdn.jsdelivr.net/gh/{o}/{r}@{b}/{p}','OriginFastly|https://originfastly.jsdelivr.net/gh/{o}/{r}@{b}/{p}','Statically|https://cdn.statically.io/gh/{o}/{r}/{b}/{p}','GitHub Pages|https://{o}.github.io/{r}/{p}','GitHub Raw|https://raw.githubusercontent.com/{o}/{r}/{b}/{p}','代理 ghfast|https://ghfast.top/https://raw.githubusercontent.com/{o}/{r}/{b}/{p}','代理 gh-proxy|https://gh-proxy.com/https://raw.githubusercontent.com/{o}/{r}/{b}/{p}'].join('\n');
+const DEFAULTS={owner:'heyan9',repo:'photox',branch:'main',api:'' /* 部署 worker.js 后把地址填这里，如 https://xxx.workers.dev */};
+const DEFLINES=['Fastly|https://fastly.jsdelivr.net/gh/{o}/{r}@{b}/{p}','Gcore|https://gcore.jsdelivr.net/gh/{o}/{r}@{b}/{p}','Cloudflare|https://testingcf.jsdelivr.net/gh/{o}/{r}@{b}/{p}','Quantil|https://quantil.jsdelivr.net/gh/{o}/{r}@{b}/{p}','JsdMirror|https://cdn.jsdmirror.com/gh/{o}/{r}@{b}/{p}','JsdMirror CN|https://cdn.jsdmirror.cn/gh/{o}/{r}@{b}/{p}','BunnyCDN|https://jsdelivr.b-cdn.net/gh/{o}/{r}@{b}/{p}','Zzko|https://jsd.cdn.zzko.cn/gh/{o}/{r}@{b}/{p}','jsDelivr|https://cdn.jsdelivr.net/gh/{o}/{r}@{b}/{p}','OriginFastly|https://originfastly.jsdelivr.net/gh/{o}/{r}@{b}/{p}','Statically|https://cdn.statically.io/gh/{o}/{r}/{b}/{p}','GitHub Pages|https://{o}.github.io/{r}/{p}','GitHub Raw|https://raw.githubusercontent.com/{o}/{r}/{b}/{p}','代理 ghfast|https://ghfast.top/https://raw.githubusercontent.com/{o}/{r}/{b}/{p}','代理 gh-proxy|https://gh-proxy.com/https://raw.githubusercontent.com/{o}/{r}/{b}/{p}'].join('\n');
 const DEFLINKS=[{n:'姿势参考',u:'https://heyan9.github.io/posep/'}];
 
 const $=s=>document.querySelector(s);
@@ -132,7 +140,7 @@ const ls={g:(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){r
 const q=new URLSearchParams(location.search);
 let cfg={...DEFAULTS,provider:'github',imgbbKey:'',custom:{url:'',field:'file',headers:'{}',path:'data.url'},lines:DEFLINES,...ls.g('pc_cfg',{})};
 if(q.get('repo')){const[o,r]=q.get('repo').split('/');cfg.owner=o;cfg.repo=r;if(q.get('b'))cfg.branch=q.get('b');ls.s('pc_cfg',cfg)}
-let token=ls.g('pc_token',''),admin=false,user=null,data={albums:[]},sha=null,mi=0,view={t:'home'},list=[],cur=0;
+let token=ls.g('pc_token',''),sess=ls.g('pc_st',''),admin=false,user=null,data={albums:[]},sha=null,mi=0,view={t:'home'},list=[],cur=0;
 const lines=()=>cfg.lines.split('\n').map(x=>x.trim()).filter(Boolean).map(x=>{const i=x.indexOf('|');return i>0&&!/^https?:/.test(x.slice(0,i))?{n:x.slice(0,i),t:x.slice(i+1)}:{n:'线路',t:x}});
 const fill=(t,R,p)=>t.replace('{o}',R.o).replace('{r}',R.r).replace('{b}',R.b).replace('{p}',p);
 mi=ls.g('pc_line',null)??0;
@@ -144,8 +152,9 @@ document.addEventListener('click',e=>{if(e.target.closest('button,.al,.ph'))snd(
 const togSnd=()=>{ls.s('pc_mute',!ls.g('pc_mute',false));render()};
 let sortMode=ls.g('pc_sort','new');
 const setSort=v=>{sortMode=v;ls.s('pc_sort',v);render()};
-const sortSel=()=>`<select onchange="setSort(this.value)" style="width:auto"><option value="new"${sortMode==='new'?' selected':''}>最新优先</option><option value="rate"${sortMode==='rate'?' selected':''}>评分最高</option></select>`;
-const sortAlbums=a=>a.slice().sort((x,y)=>(sortMode==='rate'?(y.r||0)-(x.r||0):0)||(y.created||'').localeCompare(x.created||''));
+const sortSel=()=>`<button class="sb" onclick="setSort('${sortMode==='new'?'rate':'new'}')" title="当前：${sortMode==='new'?'最新优先':'评分优先'}，点击切换">${sortMode==='new'?'最新':'评分'}</button>`;
+const adate=a=>a.date||(a.created||'').slice(0,10);
+const sortAlbums=a=>a.slice().sort((x,y)=>(sortMode==='rate'?(y.r||0)-(x.r||0):0)||adate(y).localeCompare(adate(x))||(y.created||'').localeCompare(x.created||''));
 const sortPhotos=a=>a.map((p,i)=>[p,i]).sort((x,y)=>(sortMode==='rate'?(y[0].r||0)-(x[0].r||0):0)||y[1]-x[1]).map(x=>x[0]);
 const stars=(r,fn)=>[1,2,3,4,5].map(n=>`<span class="st ${n<=r?'on':''}" ${admin?`onclick="${fn}(${n})" style="cursor:pointer;padding:0 2px"`:''}>★</span>`).join('');
 const queueSave=R=>{(queueSave.s=queueSave.s||new Set).add(R);clearTimeout(queueSave.t);queueSave.t=setTimeout(async()=>{const rs=[...queueSave.s];queueSave.s.clear();for(const r of rs)try{await saveData(r);snd('ok')}catch(e){toast('评分保存失败：'+e.message,4000)}},1200)};
@@ -155,11 +164,11 @@ const blobB64=b=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.resul
 
 /* ===== GitHub API ===== */
 async function gh(path,opt={}){
-  const r=await fetch('https://api.github.com'+path,{cache:'no-store',...opt,headers:{Accept:'application/vnd.github+json',...(token?{Authorization:'Bearer '+token}:{}),...(opt.headers||{})}});
+  const px=cfg.api&&sess&&admin,r=await fetch((px?cfg.api+'/gh':'https://api.github.com')+path,{cache:'no-store',...opt,headers:{Accept:'application/vnd.github+json',...(px?{Authorization:'Bearer '+sess}:token?{Authorization:'Bearer '+token}:{}),...(opt.headers||{})}});
   if(!r.ok){let m='';try{m=(await r.json()).message}catch(e){}throw new Error(r.status+' '+m)}
   return r.status===204?null:r.json();
 }
-var RS=[];
+var RS=[],LAT={};
 const pri=()=>({o:cfg.owner,r:cfg.repo,b:cfg.branch,P:1}),PR=()=>RS[0]||pri();
 const rp=(p,R)=>{R=R||PR();return `/repos/${R.o}/${R.r}${p}`};
 const parseR=t=>{const[m,b]=t.split('@'),[o,r]=m.split('/');return{o:o.trim(),r:r.trim(),b:(b||'main').trim()}};
@@ -185,10 +194,10 @@ async function readRepo(R){
   if(R.P){U.unshift({u:f+'?t='+t,i:-1,n:'本站'});window.diag=[]}
   U.push({u:`https://api.github.com/repos/${R.o}/${R.r}/contents/${f}?ref=${R.b}`,h:{Accept:'application/vnd.github.raw+json'},i:-1,n:'GitHub API'});
   return new Promise((ok,no)=>{let best=null,n=0,tm,done=0;
-    const fin=()=>{if(done)return;done=1;clearTimeout(tm);if(best){if(best.i>=0&&R.P&&ls.g('pc_line',null)===null)mi=best.i;ok(best.d)}else no(new Error('读不到相册数据。请确认仓库是公开的、Pages 已开启、并且已经建过相册；刚建好的话等 1–2 分钟再点重试'))};
+    const fin=()=>{if(done)return;done=1;clearTimeout(tm);if(best){if(R.P&&ls.g('pc_line',null)===null){const ks=Object.keys(LAT);if(ks.length)mi=+ks.sort((a,b)=>LAT[a]-LAT[b])[0]}ok(best.d)}else no(new Error('读不到相册数据。请确认仓库是公开的、Pages 已开启、并且已经建过相册；刚建好的话等 1–2 分钟再点重试'))};
     const sc=d=>[d.ts||0,(d.albums||[]).reduce((a,x)=>a+1+x.photos.length,0)],gt=(a,b)=>a[0]>b[0]||(a[0]===b[0]&&a[1]>b[1]);
     U.forEach(x=>{const c=new AbortController(),t0=performance.now();setTimeout(()=>c.abort(),8000);
-      fetch(x.u,{signal:c.signal,headers:x.h,cache:'no-store'}).then(r=>{DG(R,x.n,r.ok?'成功 '+Math.round(performance.now()-t0)+'ms':'HTTP '+r.status);return r.ok?r.json():Promise.reject()}).then(d=>{if(!d||!Array.isArray(d.albums)){DG(R,x.n,'内容不是相册数据');throw 0}DG(R,x.n,`  ↳ ${d.albums.length} 个相册，${d.ts?new Date(d.ts).toLocaleString():'无时间戳'}`);if(!best||gt(sc(d),sc(best.d)))best={d,i:x.i};if(!tm)tm=setTimeout(fin,1800)}).catch(e=>{if(e&&e.name)DG(R,x.n,e.name==='AbortError'?'超时':'连不上')}).finally(()=>{if(++n===U.length)fin()})})});
+      fetch(x.u,{signal:c.signal,headers:x.h,cache:'no-store'}).then(r=>{DG(R,x.n,r.ok?'成功 '+Math.round(performance.now()-t0)+'ms':'HTTP '+r.status);if(r.ok&&x.i>=0)LAT[x.i]=Math.round(performance.now()-t0);return r.ok?r.json():Promise.reject()}).then(d=>{if(!d||!Array.isArray(d.albums)){DG(R,x.n,'内容不是相册数据');throw 0}DG(R,x.n,`  ↳ ${d.albums.length} 个相册，${d.ts?new Date(d.ts).toLocaleString():'无时间戳'}`);if(!best||gt(sc(d),sc(best.d)))best={d,i:x.i};if(!tm)tm=setTimeout(fin,1800)}).catch(e=>{if(e&&e.name)DG(R,x.n,e.name==='AbortError'?'超时':'连不上')}).finally(()=>{if(++n===U.length)fin()})})});
 }
 async function loadData(){await loadData0();paintLogo();paintHeader()}
 async function loadData0(){
@@ -207,7 +216,7 @@ function paintLogo(){const el=$('#logo');if(!el)return;
 function paintHeader(){
   const sel=ls.g('pc_line',null);
   $('#nv').innerHTML=`<button class="chip c1" onclick="go({t:'home'})">首页</button><button class="chip c2" onclick="go({t:'rank'})">评分榜</button>`+(data.links||DEFLINKS).map(l=>`<a class="chip c3" href="${esc(l.u)}" target="_blank" rel="noopener">${esc(l.n)}</a>`).join('')+`<select class="chip c1" onchange="setLine(this.value)" title="线路"><option value="auto">线路：自动</option>${lines().map((l,i)=>`<option value="${i}"${sel===i?' selected':''}>${esc(l.n)}</option>`).join('')}</select>`;
-  $('#hr').innerHTML=`<button class="ic" onclick="togSnd()" aria-label="音效">${ls.g('pc_mute',false)?'🔇':'🔊'}</button>`+(admin?`<button class="chip c4" onclick="go({t:'set'})">设置</button><button class="chip c1" onclick="logout()">退出</button>`:`<button class="chip c4" onclick="go({t:'login'})">管理员</button>`);
+  $('#hr').innerHTML=`<button class="ic" onclick="togSnd()" aria-label="音效">${ls.g('pc_mute',false)?'🔇':'🔊'}</button>`+(user?`${admin?'<button class="chip c4" onclick="go({t:\'set\'})">设置</button>':''}<button class="chip c1" onclick="logout()">${esc(user.login)} · 退出</button>`:`<button class="chip c4" onclick="${cfg.api?'ghLogin()':'go({t:\'login\'})'}">登录</button>`);
 }
 function setLine(v){ls.s('pc_line',v==='auto'?null:+v);mi=v==='auto'?0:+v;render()}
 async function saveLinks(){
@@ -256,7 +265,7 @@ async function uploadPhoto(file,album){
 async function testProvider(p){
   const old=cfg.provider;cfg.provider=p;
   try{
-    if(p==='github'){if(!cfg.owner||!token)throw 0;await gh(rp(''))}
+    if(p==='github'){if(!cfg.owner||!(token||sess))throw 0;await gh(rp(''))}
     else{
       if(p==='imgbb'&&!cfg.imgbbKey)throw 0;if(p==='custom'&&!cfg.custom.url)throw 0;
       const c=document.createElement('canvas');c.width=c.height=8;
@@ -275,7 +284,8 @@ async function login(tk){
   try{const r=await gh(rp(''));admin=!!(r.permissions&&r.permissions.push)}catch(e){admin=cfg.owner===user.login}
   save();
 }
-function logout(){token='';admin=false;user=null;ls.s('pc_token','');go({t:'home'})}
+function logout(){token='';sess='';admin=false;user=null;ls.s('pc_token','');ls.s('pc_st','');go({t:'home'});window.dataOK=0}
+function ghLogin(){location.href=cfg.api+'/login?return='+encodeURIComponent(location.href.split('#')[0])}
 
 /* ===== 视图 ===== */
 const goBack=()=>history.state&&history.state.n>0?history.back():go({t:'home'},true);
@@ -287,7 +297,7 @@ async function render(){
   const a=$('#app');
   try{
     if(!admin&&!window.dataOK&&cfg.owner&&view.t!=='login'){a.innerHTML='<p class="mut">加载中…</p>';await loadData().then(()=>{window.dataOK=1;view.err=''}).catch(e=>{view.err=e.message});paintHeader()}
-    if(view.t==='login')return a.innerHTML=`<div class="card"><h3>用 GitHub 账号登录</h3>
+    if(view.t==='login')return a.innerHTML=`<div class="card"><h3>登录</h3>${cfg.api?'<div class="row" style="margin:8px 0 14px"><button class="p" onclick="ghLogin()">用 GitHub 账号登录（推荐）</button></div><p class="mut">下面是备用方式：管理员手动填令牌。</p>':''}
 <p class="mut">没有账号先去 <a href="https://github.com/signup" target="_blank" rel="noopener">github.com/signup</a> 注册。然后到 Settings → Developer settings → Fine-grained tokens 生成令牌（Repository 权限选 Contents: Read and write，Administration 选 Read and write 可用于新建仓库）。令牌只保存在这台设备的浏览器里。</p>
 <label>访问令牌</label><input id="tk" type="password" placeholder="github_pat_..." autocomplete="off">
 <label>仓库（用户名/仓库名）</label><input id="rp" value="${esc((cfg.owner||'')+'/'+cfg.repo)}">
@@ -300,14 +310,14 @@ async function render(){
     if(!cfg.owner&&!admin)return a.innerHTML='<p class="mut">还没有设置仓库，请点右上角「管理员」。</p>';
     const tb=admin?`<div class="row" style="margin-bottom:12px"><button class="p" onclick="newAlbum()">新建相册</button><button onclick="loadData().then(render)">刷新</button>${sortSel()}</div>`:`<div class="row" style="margin-bottom:12px">${sortSel()}</div>`;
     const cv=x=>{const c=x.photos.slice().sort((p,q)=>(q.r||0)-(p.r||0))[0];return c?im(c.t,'',x._R):'<div class="mut" style="padding:50px 0;text-align:center">空相册</div>'};
-    a.innerHTML=`${tb}${view.err?`<div class="card"><b style="color:var(--bad)">相册读取失败</b><p>${esc(view.err)}</p>${diagHtml()}<button class="p" onclick="window.dataOK=0;render()">重试</button></div>`:''}<div class="albums">${sortAlbums(data.albums).map(x=>`<div class="card al" onclick="openAlbum('${x.id}')" style="padding:0">${cv(x)}${x.r?`<span class="rt">★${x.r}</span>`:''}<div><b>${esc(x.name)}</b><div class="mut">${x.photos.length} 张</div></div></div>`).join('')||(view.err?'':`<div class="card"><b>读到了数据，但里面没有相册</b><p class="mut">如果你确定建过相册，多半是读到了旧缓存，或相册保存时失败了。各线路读取情况：</p>${diagHtml()}</div>`)}</div><div class="card" id="usage" style="margin-top:14px"><span class="mut">正在读取占用…</span></div>`;showUsage();
+    a.innerHTML=`${tb}${view.err?`<div class="card"><b style="color:var(--bad)">相册读取失败</b><p>${esc(view.err)}</p>${diagHtml()}<button class="p" onclick="window.dataOK=0;render()">重试</button></div>`:''}<div class="albums">${sortAlbums(data.albums).map(x=>`<div class="card al" onclick="openAlbum('${x.id}')" style="padding:0">${cv(x)}${x.r?`<span class="rt">★${x.r}</span>`:''}<div><b>${esc(x.name)}</b><div class="mut">${adate(x)} · ${x.photos.length} 张</div></div></div>`).join('')||(view.err?'':`<div class="card"><b>读到了数据，但里面没有相册</b><p class="mut">如果你确定建过相册，多半是读到了旧缓存，或相册保存时失败了。各线路读取情况：</p>${diagHtml()}</div>`)}</div><div class="card" id="usage" style="margin-top:14px"><span class="mut">正在读取占用…</span></div>`;showUsage();
   }catch(e){a.innerHTML=`<div class="card"><b style="color:var(--bad)">出错了</b><p>${esc(e.message)}</p></div>`}
 }
 function openAlbum(id){go({t:'album',id})}
 async function newAlbum(){
   const name=prompt('相册名称');if(!name)return;
   let R=RS[0];if(RS.length>1){const k=prompt('存到哪个仓库？输入序号：\n'+RS.map((r,i)=>`${i+1}. ${r.o}/${r.r}`).join('\n'),'1');R=RS[(+k||1)-1]||RS[0]}
-  data.albums.unshift({id:Date.now().toString(36),name,photos:[],created:new Date().toISOString(),_R:R});
+  data.albums.unshift({id:Date.now().toString(36),name,photos:[],created:new Date().toISOString(),date:new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10),_R:R});
   try{await saveData(R);snd('ok');toast('相册已创建');render()}catch(e){toast('创建失败：'+e.message,4000)}
 }
 function shareLink(){const u=new URL(location.href);u.search='?repo='+cfg.owner+'/'+cfg.repo+'&b='+cfg.branch;return u.href}
@@ -316,7 +326,7 @@ function albumView(a){
   window.upOpen=false;window.curAl=al;
   const pk=new Set(ls.g('pk_'+al.id,[]));list=sortPhotos(al.photos);
   a.innerHTML=`<div class="row" style="margin-bottom:10px"><button onclick="goBack()">返回</button><h2 style="margin:0;flex:1;min-width:120px">${esc(al.name)}</h2><span id="ar">${stars(al.r||0,'rateAl')}</span></div>
-<div class="row" style="margin-bottom:12px"><span class="mut">${al.photos.length} 张 · 已选 <b id="pc">${pk.size}</b></span>${sortSel()}<button onclick="copyPicks('${al.id}')">复制选片清单</button>${admin?`<button class="p" onclick="togUp()">上传照片</button><button onclick="renameAlbum('${al.id}')">改名</button><button class="d" onclick="delAlbum('${al.id}')">删除相册</button>`:''}</div>
+<div class="row" style="margin-bottom:12px"><span class="mut">${adate(al)} · ${al.photos.length} 张 · 已选 <b id="pc">${pk.size}</b></span>${sortSel()}<button onclick="copyPicks('${al.id}')">复制选片清单</button>${admin?`<button class="p" onclick="togUp()">上传照片</button><button onclick="renameAlbum('${al.id}')">改名</button><button onclick="setDate('${al.id}')">改日期</button><button class="d" onclick="delAlbum('${al.id}')">删除相册</button>`:''}</div>
 ${admin?`<div class="card" id="upbox" style="display:none"><div id="dz"><input type="file" id="fi" accept="image/*" multiple hidden><b>把图片拖到这里</b>，或 <a href="#" id="pick">点击选择</a>，或直接按 Ctrl+V 粘贴</div><div class="bar2"><i id="pb"></i></div><div class="mut" id="ps"></div></div>`:''}
 <div class="grid">${list.map((p,i)=>`<div class="ph" onclick="lb(${i})">${im(p.t,'',al._R)}${p.r?`<span class="rt">★${p.r}</span>`:''}<button class="heart ${pk.has(p.n)?'on':''}" onclick="event.stopPropagation();heart('${al.id}',${i},this)">${pk.has(p.n)?'♥ 已选':'♡'}</button></div>`).join('')||'<p class="mut">这个相册还没有照片。</p>'}</div>`;
   if(admin){const dz=$('#dz'),fi=$('#fi');
@@ -351,6 +361,7 @@ async function doUpload(al,fs){
   window.busy=0;render();
 }
 function purge(){fetch(`https://purge.jsdelivr.net/gh/${cfg.owner}/${cfg.repo}@${cfg.branch}/data/albums.json`,{mode:'no-cors'}).catch(()=>{})}
+async function setDate(id){const al=data.albums.find(x=>x.id===id),d=prompt('相册日期（格式 2026-12-01）',adate(al));if(!d)return;if(!/^\d{4}-\d{2}-\d{2}$/.test(d.trim()))return toast('日期格式不对');al.date=d.trim();try{await saveData(al._R);toast('日期已保存');render()}catch(e){toast('失败：'+e.message,4000)}}
 async function renameAlbum(id){const al=data.albums.find(x=>x.id===id),n=prompt('新名称',al.name);if(n){al.name=n;await saveData(al._R);render()}}
 async function delAlbum(id){
   const al=data.albums.find(x=>x.id===id);if(!confirm(`删除「${al.name}」及其 ${al.photos.length} 张照片？不可恢复`))return;
@@ -364,10 +375,12 @@ function heart(id,i,el){
 function copyPicks(id){const s=ls.g('pk_'+id,[]).join('\n');if(!s)return toast('还没有选片');navigator.clipboard.writeText(s).then(()=>toast('已复制，发给摄影师即可'),()=>prompt('复制下面的清单',s))}
 function lb(i){
   cur=i;const p=list[i],im2=$('#lbi'),R=(findAl(p)||{})._R||PR();$('#lb').classList.add('show');if(!(history.state&&history.state.lb))history.pushState({...(history.state||{}),lb:1},'');Z={s:1,x:0,y:0};zap();
-  im2.dataset.u=p.u;im2.dataset.n=0;im2.dataset.r=Math.max(0,RS.indexOf(R));im2.src=pu(p.u,R);im2.onerror=function(){imgFail(this)};lbBar();
+  im2.dataset.u=p.u;im2.dataset.n=0;im2.dataset.r=Math.max(0,RS.indexOf(R));im2.src=pu(p.u,R);im2.onerror=function(){imgFail(this)};lbBar();$('#lbs').classList.remove('on');$('#lbs').innerHTML='';if(cfg.api)loadSocial(p);
 }
-function lbBar(){const p=list[cur],r=p.r||0,al=view.t==='album';
-  $('#lbb').innerHTML=`${admin?`<div class="stars">${[1,2,3,4,5].map(n=>`<button onclick="rate(${n})" style="color:#ffd36b">${n<=r?'★':'☆'}</button>`).join('')}</div>`:(r?`<span style="color:#ffd36b;align-self:center">★${r}</span>`:'')}<button onclick="lbn(-1)">上一张</button><span style="align-self:center;opacity:.7">${cur+1}/${list.length}</span><button onclick="lbn(1)">下一张</button>${al?'<button onclick="heartLb()">选 / 取消</button>':''}<button onclick="dl()">下载</button>${admin&&al?'<button onclick="delPhoto()" style="color:#ff9b91">删除</button>':''}<button onclick="closeLb()">关闭</button>`}
+function lbBar(){const p=list[cur],r=p.r||0,al=view.t==='album',S=SC[skey(p)],rs=S&&S.ratings?Object.values(S.ratings):[],avg=rs.length?rs.reduce((a,b)=>a+b,0)/rs.length:0,mine=S&&user&&S.ratings&&S.ratings[user.login]||0,star=(f,n,c)=>[1,2,3,4,5].map(k=>`<button onclick="${f}(${k})" style="color:${c}">${k<=n?'★':'☆'}</button>`).join('');
+  $('#lbb').innerHTML=(admin?`<div class="stars"><span class="lt">管理员评分</span>${star('rate',r,'#ffd36b')}</div>`:(r?`<span class="lt" style="align-self:center">管理员评分 ★${r}</span>`:''))
+   +(cfg.api?`<div class="stars"><span class="lt">访客评分 ${rs.length?avg.toFixed(1)+'（'+rs.length+'人）':'暂无'}</span>${star('rateMe',mine,'#8fd0ff')}</div><button onclick="togCm()">留言${S?'（'+(S.comments||[]).length+'）':''}</button>`:'')
+   +`<button class="p" onclick="dl()">下载</button>`+(admin&&al?'<button onclick="delPhoto()" style="color:#ff9b91">删除</button>':'')}
 const hideLb=()=>$('#lb').classList.remove('show'),closeLb=()=>history.state&&history.state.lb?history.back():hideLb();
 function rate(n){const p=list[cur];p.r=p.r===n?0:n;lbBar();const al=findAl(p);if(al)queueSave(al._R)}
 const lbn=d=>{snd('nav');lb((cur+d+list.length)%list.length)};
@@ -414,7 +427,7 @@ async function autoFix(){
 }
 function resetStore(){cfg.provider='github';save();toast('已重置为 GitHub');render()}
 async function initRepo(){
-  saveSet();if(!token)return toast('请先登录');
+  saveSet();if(!(token||sess))return toast('请先登录');
   try{
     try{await gh('/user/repos',{method:'POST',body:JSON.stringify({name:cfg.repo,auto_init:true,private:false,description:'photo gallery'})})}catch(e){if(!/422/.test(e.message))throw e}
     const html=await (await fetch(location.href.split('?')[0])).text();
@@ -457,7 +470,7 @@ async function showUsage(){
   el.innerHTML=h?`<div class="row"><b>GitHub 占用</b><span class="mut" style="margin-left:auto">共 ${n} 张照片</span></div>`+h:'';if(!h)el.remove();
 }
 /* ===== 灯箱缩放 ===== */
-let Z={s:1,x:0,y:0},ptr=new Map(),sx=0;
+let Z={s:1,x:0,y:0},ptr=new Map(),sx=0,lbMoved=0;
 const zap=()=>{$('#lbi').style.transform=`translate(${Z.x}px,${Z.y}px) scale(${Z.s})`};
 function zset(n,cx=0,cy=0){n=Math.min(8,Math.max(.5,n));const k=n/Z.s;Z.x=cx*(1-k)+Z.x*k;Z.y=cy*(1-k)+Z.y*k;Z.s=n;if(n<=1)Z.x=Z.y=0;zap()}
 async function dl(){const p=list[cur],u=pu(p.u,(findAl(p)||{})._R),n=(p.n||'photo').replace(/\.[^.]+$/,'')+'.jpg';
@@ -465,22 +478,49 @@ async function dl(){const p=list[cur],u=pu(p.u,(findAl(p)||{})._R),n=(p.n||'phot
 (function(){const E=$('#lb .img'),ctr=e=>{const r=E.getBoundingClientRect();return[e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2]};
   E.addEventListener('wheel',e=>{e.preventDefault();zset(Z.s*Math.exp(-e.deltaY*.0015),...ctr(e))},{passive:false});
   E.addEventListener('dblclick',e=>Z.s>1?zset(1):zset(2.5,...ctr(e)));
-  E.addEventListener('pointerdown',e=>{ptr.set(e.pointerId,[e.clientX,e.clientY]);E.setPointerCapture(e.pointerId);sx=e.clientX});
-  E.addEventListener('pointermove',e=>{const o=ptr.get(e.pointerId);if(!o)return;
+  E.addEventListener('pointerdown',e=>{ptr.set(e.pointerId,[e.clientX,e.clientY]);E.setPointerCapture(e.pointerId);sx=e.clientX;lbMoved=0});
+  E.addEventListener('pointermove',e=>{const o=ptr.get(e.pointerId);if(!o)return;lbMoved+=Math.abs(e.clientX-o[0])+Math.abs(e.clientY-o[1]);
     if(ptr.size===2){const o2=[...ptr].find(([k])=>k!==e.pointerId)[1],d0=Math.hypot(o[0]-o2[0],o[1]-o2[1]);ptr.set(e.pointerId,[e.clientX,e.clientY]);if(d0)zset(Z.s*Math.hypot(e.clientX-o2[0],e.clientY-o2[1])/d0)}
     else{ptr.set(e.pointerId,[e.clientX,e.clientY]);if(Z.s>1){Z.x+=e.clientX-o[0];Z.y+=e.clientY-o[1];zap()}}});
-  E.addEventListener('pointerup',e=>{const n=ptr.size;ptr.delete(e.pointerId);if(n===1&&Z.s===1&&Math.abs(e.clientX-sx)>70)lbn(e.clientX<sx?1:-1)});
+  E.addEventListener('pointerup',e=>{const n=ptr.size;ptr.delete(e.pointerId);if(n!==1)return;
+    if(lbMoved<8){const r=$('#lbi').getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)return closeLb()}
+    if(Z.s===1&&Math.abs(e.clientX-sx)>70)lbn(e.clientX<sx?1:-1)});
   E.addEventListener('pointercancel',e=>ptr.delete(e.pointerId));
 })();
 /* ===== 拖入 / 粘贴上传 ===== */
 addEventListener('dragover',e=>e.preventDefault());
 addEventListener('drop',e=>{e.preventDefault();if(admin&&view.t==='album'&&window.upOpen&&!e.target.closest('#dz'))doUpload(curAl,[...e.dataTransfer.files])});
 addEventListener('paste',e=>{if(!admin||view.t!=='album'||!window.upOpen||/INPUT|TEXTAREA/.test(e.target.tagName))return;const fs=[...(e.clipboardData?.files||[])];if(fs.length){e.preventDefault();doUpload(curAl,fs)}});
+/* ===== 账号 / 留言 / 评分（走 worker）===== */
+const SC={};
+const skey=p=>/^https?:/.test(p.u)?'x'+[...p.u].reduce((h,c)=>(h*33+c.charCodeAt(0))>>>0,5381).toString(36):p.u.split('/').pop().replace(/\..*$/,'');
+async function apiCall(path,opt={}){const r=await fetch(cfg.api+path,{...opt,cache:'no-store',headers:{'Content-Type':'application/json',...(sess?{Authorization:'Bearer '+sess}:{}),...(opt.headers||{})}});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||('HTTP '+r.status));return j}
+const repoOf=p=>{const R=(findAl(p)||{})._R||PR();return R.o+'/'+R.r};
+async function loadSocial(p){const k=skey(p);try{SC[k]=await apiCall(`/c/${k}?repo=${repoOf(p)}`)}catch(e){SC[k]=SC[k]||{comments:[],ratings:{}}}if(list[cur]===p){lbBar();cmRender()}}
+function needLogin(){if(user)return false;toast('请先登录');return true}
+async function rateMe(n){if(needLogin())return;const p=list[cur],k=skey(p);try{SC[k]=await apiCall('/r/'+k,{method:'POST',body:JSON.stringify({repo:repoOf(p),score:n})});snd('pop');lbBar()}catch(e){toast('评分失败：'+e.message,4000)}}
+function togCm(){const el=$('#lbs');el.classList.toggle('on');cmRender()}
+function cmRender(){const el=$('#lbs');if(!el||!el.classList.contains('on'))return;const S=SC[skey(list[cur])]||{comments:[]};
+  el.innerHTML=`<div class="cl">${(S.comments||[]).map((c,i)=>`<div class="ci"><b>${esc(c.u)}</b><span>${new Date(c.d).toLocaleString()}</span>${admin?`<a href="#" onclick="delCm(${i});return false">删除</a>`:''}<p>${esc(c.t)}</p></div>`).join('')||'<p style="opacity:.7;margin:6px 0">还没有留言</p>'}</div><div class="row" style="flex-wrap:nowrap"><input id="cmi" maxlength="300" placeholder="${user?'写点什么…':'登录后可留言'}" style="flex:1" onkeydown="if(event.key==='Enter')sendCm()"><button class="p" onclick="sendCm()">发送</button></div>`}
+async function sendCm(){if(needLogin())return;const v=$('#cmi').value.trim();if(!v)return;const p=list[cur],k=skey(p);try{SC[k]=await apiCall('/c/'+k,{method:'POST',body:JSON.stringify({repo:repoOf(p),text:v})});snd('ok');cmRender();lbBar()}catch(e){toast('发送失败：'+e.message,4000)}}
+async function delCm(i){const p=list[cur],k=skey(p);try{SC[k]=await apiCall(`/c/${k}?repo=${repoOf(p)}&i=${i}`,{method:'DELETE'});cmRender();lbBar()}catch(e){toast('删除失败：'+e.message,4000)}}
+$('#lb').addEventListener('click',e=>{if(e.target.id==='lb'||e.target.id==='lbb')closeLb()});
+async function probe(){
+  const L=lines(),el=$('#ft');if(!L.length||!el)return;const i=mi%L.length;let ms=null,sv=cfg.api?null:undefined;
+  const t0=performance.now();try{await fetch(fill(L[i].t,PR(),'data/albums.json')+'?p='+Date.now(),{cache:'no-store',signal:AbortSignal.timeout(6000)});ms=Math.round(performance.now()-t0)}catch(e){}
+  if(cfg.api){const t1=performance.now();try{await fetch(cfg.api+'/ping',{cache:'no-store',signal:AbortSignal.timeout(6000)});sv=Math.round(performance.now()-t1)}catch(e){}}
+  const dot=v=>`<i style="color:${v==null?'#d93025':v<400?'#1aa260':v<1200?'#f5a623':'#d93025'}">●</i>`;
+  el.innerHTML=`${dot(ms)} 线路 ${esc(L[i].n)} ${ms==null?'不可用':ms+'ms'}`+(cfg.api?` &nbsp;·&nbsp; ${dot(sv)} 服务 ${sv==null?'不可用':sv+'ms'}`:'');
+  if(ms==null&&ls.g('pc_line',null)===null)mi++;
+}
 /* ===== 启动 ===== */
 $('#logo').onclick=()=>go({t:'home'});
+{const hm=location.hash.match(/st=([^&]+)/);if(hm){sess=hm[1];ls.s('pc_st',sess);history.replaceState(null,'',location.pathname+location.search)}}
 {const m=location.hash.match(/^#(album|rank)(?:\/(.+))?$/);view=m?{t:m[1],id:m[2]}:{t:'home'};history.replaceState({t:view.t,id:view.id,n:0},'')}
 (async()=>{
-  if(token){try{await login(token);await loadData().catch(()=>{})}catch(e){token=''}}
+  if(sess&&cfg.api){try{const me=await apiCall('/me');user={login:me.u};admin=!!me.a;if(admin)await loadData().catch(()=>{})}catch(e){sess='';ls.s('pc_st','')}}
+  else if(token){try{await login(token);await loadData().catch(()=>{})}catch(e){token=''}}
+  setTimeout(probe,2500);setInterval(()=>{if(!document.hidden)probe()},30000);
   render();
 })();
 </script>
