@@ -136,6 +136,7 @@ header .chip.u{max-width:130px;overflow:hidden;text-overflow:ellipsis;display:in
  header .chip.u{max-width:96px}
  .grid{gap:6px}.grid .ph{margin-bottom:6px}
 }
+#ft select.plain{appearance:none;-webkit-appearance:none;border:0;border-radius:0;background:transparent;box-shadow:none;width:auto;padding:0 2px;color:var(--ac);font-size:12px;cursor:pointer;text-decoration:underline dotted;-webkit-backdrop-filter:none;backdrop-filter:none}#ft a{color:var(--ac);text-decoration:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -197,7 +198,7 @@ const blobB64=b=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.resul
 /* ===== GitHub API ===== */
 async function gh(path,opt={}){
   const px=cfg.api&&sess&&admin,r=await fetch((px?cfg.api+'/gh':'https://api.github.com')+path,{cache:'no-store',...opt,headers:{Accept:'application/vnd.github+json',...(px?{Authorization:'Bearer '+sess}:token?{Authorization:'Bearer '+token}:{}),...(opt.headers||{})}});
-  if(!r.ok){let m='';try{m=(await r.json()).message}catch(e){}throw new Error(r.status+' '+m)}
+  if(!r.ok){let m='';try{m=(await r.json()).message}catch(e){}throw new Error(r.status+' '+m+(/not accessible/i.test(m)?'（令牌没有写入权限：请给这个仓库开启 Contents 读写）':''))}
   return r.status===204?null:r.json();
 }
 var RS=[],LAT={};
@@ -247,9 +248,14 @@ function paintLogo(){const el=$('#logo');if(!el)return;
   const ic=document.querySelector('link[rel=icon]');if(ic&&data.logo)ic.href=pu(data.logo)}
 function paintHeader(){
   const sel=ls.g('pc_line',null);
-  $('#nv').innerHTML=`<button class="chip c1" onclick="go({t:'home'})">首页</button><button class="chip c2" onclick="go({t:'rank'})">评分榜</button><a class="chip c3" href="https://heyan9.github.io" target="_blank" rel="noopener">何岩主页</a>${admin?'<button class="chip c1" onclick="go({t:\'files\'})">暂存</button>':''}`+(data.links||DEFLINKS).map(l=>`<a class="chip c3" href="${esc(l.u)}" target="_blank" rel="noopener">${esc(l.n)}</a>`).join('')+`<select class="chip c1" onchange="setLine(this.value)" title="线路"><option value="auto">线路：自动</option>${lines().map((l,i)=>`<option value="${i}"${sel===i?' selected':''}>${esc(l.n)}</option>`).join('')}</select>`;
+  $('#nv').innerHTML=`<button class="chip c1" onclick="go({t:'home'})">首页</button><button class="chip c2" onclick="go({t:'rank'})">评分榜</button>${admin?'<button class="chip c1" onclick="go({t:\'files\'})">暂存</button>':''}`+(data.links||DEFLINKS).map(l=>`<a class="chip c3" href="${esc(l.u)}" target="_blank" rel="noopener">${esc(l.n)}</a>`).join('');
   $('#hr').innerHTML=`${sortBtn()}<button class="ic" onclick="togSnd()" aria-label="音效">${ls.g('pc_mute',false)?'🔇':'🔊'}</button>`+(user?`${admin?'<button class="chip c4" onclick="go({t:\'set\'})">设置</button>':''}<button class="chip c1 u" onclick="logout()">${esc(user.login)} · 退出</button>`:`<button class="chip c4" onclick="${cfg.api?'ghLogin()':'go({t:\'login\'})'}">登录</button>`);
+  paintFooter();
 }
+const FT={ms:null,sv:undefined,ok:false};
+function paintFooter(){const el=$('#ft');if(!el)return;if(document.activeElement&&document.activeElement.closest&&document.activeElement.closest('#ft'))return;
+  const L=lines(),sel=ls.g('pc_line',null),i=mi%(L.length||1),dot=v=>`<i style="color:${v==null?'#9aa7bd':v<400?'#056de8':v<1200?'#6cb2ff':'#9aa7bd'}">●</i>`;
+  el.innerHTML=`<div>线路 <select class="plain" onchange="setLine(this.value)" title="切换线路"><option value="auto"${sel===null?' selected':''}>自动（当前 ${esc((L[i]||{}).n||'-')}）</option>${L.map((l,k)=>`<option value="${k}"${sel===k?' selected':''}>${esc(l.n)}</option>`).join('')}</select>${FT.ok?' '+dot(FT.ms)+' '+(FT.ms==null?'不可用':FT.ms+'ms'):''}${cfg.api&&FT.ok?` · ${dot(FT.sv)} 服务 ${FT.sv==null?'不可用':FT.sv+'ms'}`:''} · <a href="https://heyan9.github.io" target="_blank" rel="noopener">何岩主页</a></div>`}
 function setLine(v){ls.s('pc_line',v==='auto'?null:+v);mi=v==='auto'?0:+v;render()}
 async function saveLinks(){
   data.links=$('#s_lk').value.split('\n').map(x=>x.trim()).filter(Boolean).map(x=>{const i=x.indexOf('|');return{n:x.slice(0,i).trim(),u:x.slice(i+1).trim()}}).filter(l=>l.n&&/^https?:\/\//.test(l.u));
@@ -351,7 +357,8 @@ function openAlbum(id){go({t:'album',id})}
 async function newAlbum(){
   const name=prompt('相册名称');if(!name)return;
   let R=RS[0];if(RS.length>1){const k=prompt('存到哪个仓库？输入序号：\n'+RS.map((r,i)=>`${i+1}. ${r.o}/${r.r}`).join('\n'),'1');R=RS[(+k||1)-1]||RS[0]}
-  data.albums.unshift({id:Date.now().toString(36),name,photos:[],created:new Date().toISOString(),date:new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10),_R:R});
+  const today=new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);let dt=prompt('相册日期（格式 2026-12-01，直接确定就是今天）',today);if(dt===null)return;dt=/^\d{4}-\d{2}-\d{2}$/.test(dt.trim())?dt.trim():today;
+  data.albums.unshift({id:Date.now().toString(36),name,photos:[],created:new Date().toISOString(),date:dt,_R:R});
   try{await saveData(R);snd('ok');toast('相册已创建');render()}catch(e){toast('创建失败：'+e.message,4000)}
 }
 function shareLink(){const u=new URL(location.href);u.search='?repo='+cfg.owner+'/'+cfg.repo+'&b='+cfg.branch;return u.href}
@@ -359,8 +366,8 @@ function albumView(a){
   const al=data.albums.find(x=>x.id===view.id);if(!al)return go({t:'home'});
   window.upOpen=false;window.curAl=al;
   const pk=new Set(ls.g('pk_'+al.id,[]));list=sortPhotos(al.photos);
-  a.innerHTML=`<div class="row" style="margin-bottom:10px"><button onclick="goBack()">返回</button><h2 style="margin:0;flex:1;min-width:120px">${esc(al.name)}</h2><span id="ar">${stars(al.r||0,'rateAl')}</span></div>
-<div class="row" style="margin-bottom:12px"><span class="mut">${adate(al)} · ${al.photos.length} 张 · 已选 <b id="pc">${pk.size}</b></span>${sortSel()}<button onclick="copyPicks('${al.id}')">复制选片清单</button>${admin?`<button class="p" onclick="togUp()">上传照片</button><button onclick="renameAlbum('${al.id}')">改名</button><button onclick="setDate('${al.id}')">改日期</button><button class="d" onclick="delAlbum('${al.id}')">删除相册</button>`:''}</div>
+  a.innerHTML=`<div class="row" style="margin-bottom:10px"><button onclick="goBack()">返回</button><h2 style="margin:0;flex:1;min-width:120px;font-size:18px">${esc(al.name)}</h2><span id="ar">${stars(al.r||0,'rateAl')}</span></div>
+<div class="row" style="margin-bottom:12px"><span class="mut">${admin?`<input type="date" value="${adate(al)}" onchange="setDateV('${al.id}',this.value)" style="width:auto;padding:4px 8px">`:adate(al)} · ${al.photos.length} 张 · 已选 <b id="pc">${pk.size}</b></span>${sortSel()}<button onclick="copyPicks('${al.id}')">复制选片清单</button>${admin?`<button class="p" onclick="togUp()">上传照片</button><button onclick="renameAlbum('${al.id}')">改名</button><button class="d" onclick="delAlbum('${al.id}')">删除相册</button>`:''}</div>
 ${admin?`<div class="card" id="upbox" style="display:none"><div id="dz"><input type="file" id="fi" accept="image/*" multiple hidden><b>把图片拖到这里</b>，或 <a href="#" id="pick">点击选择</a>，或直接按 Ctrl+V 粘贴</div><div class="bar2"><i id="pb"></i></div><div class="mut" id="ps"></div></div>`:''}
 <div class="grid" id="gd"></div>${list.length?'':'<p class="mut">这个相册还没有照片。</p>'}`;
   mountGrid($('#gd'),list,(p,i)=>`<div class="ph" onclick="lb(${i})">${im(p.t,'',al._R)}${p.r?`<span class="rt">★${p.r}</span>`:''}<button class="heart ${pk.has(p.n)?'on':''}" onclick="event.stopPropagation();heart('${al.id}',${i},this)">${pk.has(p.n)?'♥ 已选':'♡'}</button></div>`);
@@ -397,6 +404,7 @@ async function doUpload(al,fs){
   window.busy=0;render();
 }
 function purge(){fetch(`https://purge.jsdelivr.net/gh/${cfg.owner}/${cfg.repo}@${cfg.branch}/data/albums.json`,{mode:'no-cors'}).catch(()=>{})}
+async function setDateV(id,v){const al=data.albums.find(x=>x.id===id);if(!v||!/^\d{4}-\d{2}-\d{2}$/.test(v))return toast('日期格式不对');al.date=v;try{await saveData(al._R);toast('日期已保存')}catch(e){toast('保存失败：'+e.message,5000)}}
 async function setDate(id){const al=data.albums.find(x=>x.id===id),d=prompt('相册日期（格式 2026-12-01）',adate(al));if(!d)return;if(!/^\d{4}-\d{2}-\d{2}$/.test(d.trim()))return toast('日期格式不对');al.date=d.trim();try{await saveData(al._R);toast('日期已保存');render()}catch(e){toast('失败：'+e.message,4000)}}
 async function renameAlbum(id){const al=data.albums.find(x=>x.id===id),n=prompt('新名称',al.name);if(n){al.name=n;await saveData(al._R);render()}}
 async function delAlbum(id){
@@ -605,8 +613,7 @@ async function probe(){
   const L=lines(),el=$('#ft'),auto=ls.g('pc_line',null)===null;if(!L.length||!el)return;const i=mi%L.length;let ms=null,sv=cfg.api?null:undefined;
   const t0=performance.now();try{await fetch(fill(L[i].t,PR(),'data/albums.json')+'?p='+Date.now(),{cache:'no-store',signal:AbortSignal.timeout(6000)});ms=Math.round(performance.now()-t0)}catch(e){}
   if(cfg.api){const t1=performance.now();try{await fetch(cfg.api+'/ping',{cache:'no-store',signal:AbortSignal.timeout(6000)});sv=Math.round(performance.now()-t1)}catch(e){}}
-  const dot=v=>`<i style="color:${v==null?'#9aa7bd':v<400?'#056de8':v<1200?'#6cb2ff':'#9aa7bd'}">●</i>`;
-  el.innerHTML=`${dot(ms)} 线路 ${esc(L[i].n)} ${ms==null?'不可用':ms+'ms'}${auto?'（自动最快）':''}`+(cfg.api?` &nbsp;·&nbsp; ${dot(sv)} 服务 ${sv==null?'不可用':sv+'ms'}`:'');
+  FT.ms=ms;FT.sv=sv;FT.ok=true;paintFooter();
   if(ms==null&&auto&&!window.stBusy)speedTest();
 }
 async function speedTest(){
