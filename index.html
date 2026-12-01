@@ -286,7 +286,7 @@ async function render(){
   paintHeader();
   const a=$('#app');
   try{
-    if(!admin&&!window.dl&&cfg.owner&&view.t!=='login'){a.innerHTML='<p class="mut">加载中…</p>';await loadData().then(()=>{window.dl=1;view.err=''}).catch(e=>{view.err=e.message});paintHeader()}
+    if(!admin&&!window.dataOK&&cfg.owner&&view.t!=='login'){a.innerHTML='<p class="mut">加载中…</p>';await loadData().then(()=>{window.dataOK=1;view.err=''}).catch(e=>{view.err=e.message});paintHeader()}
     if(view.t==='login')return a.innerHTML=`<div class="card"><h3>用 GitHub 账号登录</h3>
 <p class="mut">没有账号先去 <a href="https://github.com/signup" target="_blank" rel="noopener">github.com/signup</a> 注册。然后到 Settings → Developer settings → Fine-grained tokens 生成令牌（Repository 权限选 Contents: Read and write，Administration 选 Read and write 可用于新建仓库）。令牌只保存在这台设备的浏览器里。</p>
 <label>访问令牌</label><input id="tk" type="password" placeholder="github_pat_..." autocomplete="off">
@@ -300,7 +300,7 @@ async function render(){
     if(!cfg.owner&&!admin)return a.innerHTML='<p class="mut">还没有设置仓库，请点右上角「管理员」。</p>';
     const tb=admin?`<div class="row" style="margin-bottom:12px"><button class="p" onclick="newAlbum()">新建相册</button><button onclick="loadData().then(render)">刷新</button>${sortSel()}</div>`:`<div class="row" style="margin-bottom:12px">${sortSel()}</div>`;
     const cv=x=>{const c=x.photos.slice().sort((p,q)=>(q.r||0)-(p.r||0))[0];return c?im(c.t,'',x._R):'<div class="mut" style="padding:50px 0;text-align:center">空相册</div>'};
-    a.innerHTML=`${tb}${view.err?`<div class="card"><b style="color:var(--bad)">相册读取失败</b><p>${esc(view.err)}</p>${diagHtml()}<button class="p" onclick="window.dl=0;render()">重试</button></div>`:''}<div class="albums">${sortAlbums(data.albums).map(x=>`<div class="card al" onclick="openAlbum('${x.id}')" style="padding:0">${cv(x)}${x.r?`<span class="rt">★${x.r}</span>`:''}<div><b>${esc(x.name)}</b><div class="mut">${x.photos.length} 张</div></div></div>`).join('')||(view.err?'':`<div class="card"><b>读到了数据，但里面没有相册</b><p class="mut">如果你确定建过相册，多半是读到了旧缓存，或相册保存时失败了。各线路读取情况：</p>${diagHtml()}</div>`)}</div><div class="card" id="usage" style="margin-top:14px"><span class="mut">正在读取占用…</span></div>`;showUsage();
+    a.innerHTML=`${tb}${view.err?`<div class="card"><b style="color:var(--bad)">相册读取失败</b><p>${esc(view.err)}</p>${diagHtml()}<button class="p" onclick="window.dataOK=0;render()">重试</button></div>`:''}<div class="albums">${sortAlbums(data.albums).map(x=>`<div class="card al" onclick="openAlbum('${x.id}')" style="padding:0">${cv(x)}${x.r?`<span class="rt">★${x.r}</span>`:''}<div><b>${esc(x.name)}</b><div class="mut">${x.photos.length} 张</div></div></div>`).join('')||(view.err?'':`<div class="card"><b>读到了数据，但里面没有相册</b><p class="mut">如果你确定建过相册，多半是读到了旧缓存，或相册保存时失败了。各线路读取情况：</p>${diagHtml()}</div>`)}</div><div class="card" id="usage" style="margin-top:14px"><span class="mut">正在读取占用…</span></div>`;showUsage();
   }catch(e){a.innerHTML=`<div class="card"><b style="color:var(--bad)">出错了</b><p>${esc(e.message)}</p></div>`}
 }
 function openAlbum(id){go({t:'album',id})}
