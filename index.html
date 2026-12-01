@@ -120,6 +120,7 @@ header select.chip{color:var(--ac)}
 #lbs{display:none;max-height:42vh;overflow:auto;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.12);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}#lbs.on{display:block}
 #lbs .ci{padding:6px 0;border-bottom:1px solid rgba(255,255,255,.12)}#lbs .ci span{opacity:.6;font-size:12px;margin:0 8px}#lbs .ci a{color:#ff9b91;font-size:12px}#lbs .ci p{margin:2px 0 0;word-break:break-word}
 #lbs input{background:rgba(255,255,255,.9);color:#121212}
+header .sbh{background:#ffd23f;color:#1a1400;font-size:12px;font-weight:700}header .sbh:hover{background:#ffdc66}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -131,7 +132,7 @@ header select.chip{color:var(--ac)}
 <div id="toast"></div>
 <script>
 /* ===== 默认配置：部署后改这里，访客打开就不用再设置 ===== */
-const DEFAULTS={owner:'heyan9',repo:'photox',branch:'main',api:'https://photox.icemare7.workers.dev/' /* 部署 worker.js 后把地址填这里，如 https://xxx.workers.dev */};
+const DEFAULTS={owner:'heyan9',repo:'photox',branch:'main',api:'https://photox.icemare7.workers.dev'};
 const DEFLINES=['Fastly|https://fastly.jsdelivr.net/gh/{o}/{r}@{b}/{p}','Gcore|https://gcore.jsdelivr.net/gh/{o}/{r}@{b}/{p}','Cloudflare|https://testingcf.jsdelivr.net/gh/{o}/{r}@{b}/{p}','Quantil|https://quantil.jsdelivr.net/gh/{o}/{r}@{b}/{p}','JsdMirror|https://cdn.jsdmirror.com/gh/{o}/{r}@{b}/{p}','JsdMirror CN|https://cdn.jsdmirror.cn/gh/{o}/{r}@{b}/{p}','BunnyCDN|https://jsdelivr.b-cdn.net/gh/{o}/{r}@{b}/{p}','Zzko|https://jsd.cdn.zzko.cn/gh/{o}/{r}@{b}/{p}','jsDelivr|https://cdn.jsdelivr.net/gh/{o}/{r}@{b}/{p}','OriginFastly|https://originfastly.jsdelivr.net/gh/{o}/{r}@{b}/{p}','Statically|https://cdn.statically.io/gh/{o}/{r}/{b}/{p}','GitHub Pages|https://{o}.github.io/{r}/{p}','GitHub Raw|https://raw.githubusercontent.com/{o}/{r}/{b}/{p}','代理 ghfast|https://ghfast.top/https://raw.githubusercontent.com/{o}/{r}/{b}/{p}','代理 gh-proxy|https://gh-proxy.com/https://raw.githubusercontent.com/{o}/{r}/{b}/{p}'].join('\n');
 const DEFLINKS=[{n:'姿势参考',u:'https://heyan9.github.io/posep/'}];
 
@@ -139,6 +140,7 @@ const $=s=>document.querySelector(s);
 const ls={g:(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},s:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const q=new URLSearchParams(location.search);
 let cfg={...DEFAULTS,provider:'github',imgbbKey:'',custom:{url:'',field:'file',headers:'{}',path:'data.url'},lines:DEFLINES,...ls.g('pc_cfg',{})};
+cfg.api=(cfg.api||'').trim().replace(/\/+$/,'');
 if(q.get('repo')){const[o,r]=q.get('repo').split('/');cfg.owner=o;cfg.repo=r;if(q.get('b'))cfg.branch=q.get('b');ls.s('pc_cfg',cfg)}
 let token=ls.g('pc_token',''),sess=ls.g('pc_st',''),admin=false,user=null,data={albums:[]},sha=null,mi=0,view={t:'home'},list=[],cur=0;
 const lines=()=>cfg.lines.split('\n').map(x=>x.trim()).filter(Boolean).map(x=>{const i=x.indexOf('|');return i>0&&!/^https?:/.test(x.slice(0,i))?{n:x.slice(0,i),t:x.slice(i+1)}:{n:'线路',t:x}});
@@ -152,7 +154,8 @@ document.addEventListener('click',e=>{if(e.target.closest('button,.al,.ph'))snd(
 const togSnd=()=>{ls.s('pc_mute',!ls.g('pc_mute',false));render()};
 let sortMode=ls.g('pc_sort','new');
 const setSort=v=>{sortMode=v;ls.s('pc_sort',v);render()};
-const sortSel=()=>`<button class="sb" onclick="setSort('${sortMode==='new'?'rate':'new'}')" title="当前：${sortMode==='new'?'最新优先':'评分优先'}，点击切换">${sortMode==='new'?'最新':'评分'}</button>`;
+const sortSel=()=>'';
+const sortBtn=()=>`<button class="ic sbh" onclick="setSort('${sortMode==='new'?'rate':'new'}')" title="当前：${sortMode==='new'?'最新优先':'评分优先'}，点击切换">${sortMode==='new'?'最新':'评分'}</button>`;
 const adate=a=>a.date||(a.created||'').slice(0,10);
 const sortAlbums=a=>a.slice().sort((x,y)=>(sortMode==='rate'?(y.r||0)-(x.r||0):0)||adate(y).localeCompare(adate(x))||(y.created||'').localeCompare(x.created||''));
 const sortPhotos=a=>a.map((p,i)=>[p,i]).sort((x,y)=>(sortMode==='rate'?(y[0].r||0)-(x[0].r||0):0)||y[1]-x[1]).map(x=>x[0]);
@@ -216,7 +219,7 @@ function paintLogo(){const el=$('#logo');if(!el)return;
 function paintHeader(){
   const sel=ls.g('pc_line',null);
   $('#nv').innerHTML=`<button class="chip c1" onclick="go({t:'home'})">首页</button><button class="chip c2" onclick="go({t:'rank'})">评分榜</button>`+(data.links||DEFLINKS).map(l=>`<a class="chip c3" href="${esc(l.u)}" target="_blank" rel="noopener">${esc(l.n)}</a>`).join('')+`<select class="chip c1" onchange="setLine(this.value)" title="线路"><option value="auto">线路：自动</option>${lines().map((l,i)=>`<option value="${i}"${sel===i?' selected':''}>${esc(l.n)}</option>`).join('')}</select>`;
-  $('#hr').innerHTML=`<button class="ic" onclick="togSnd()" aria-label="音效">${ls.g('pc_mute',false)?'🔇':'🔊'}</button>`+(user?`${admin?'<button class="chip c4" onclick="go({t:\'set\'})">设置</button>':''}<button class="chip c1" onclick="logout()">${esc(user.login)} · 退出</button>`:`<button class="chip c4" onclick="${cfg.api?'ghLogin()':'go({t:\'login\'})'}">登录</button>`);
+  $('#hr').innerHTML=`${sortBtn()}<button class="ic" onclick="togSnd()" aria-label="音效">${ls.g('pc_mute',false)?'🔇':'🔊'}</button>`+(user?`${admin?'<button class="chip c4" onclick="go({t:\'set\'})">设置</button>':''}<button class="chip c1" onclick="logout()">${esc(user.login)} · 退出</button>`:`<button class="chip c4" onclick="${cfg.api?'ghLogin()':'go({t:\'login\'})'}">登录</button>`);
 }
 function setLine(v){ls.s('pc_line',v==='auto'?null:+v);mi=v==='auto'?0:+v;render()}
 async function saveLinks(){
