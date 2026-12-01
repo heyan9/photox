@@ -3,57 +3,7 @@
   {
    "id": "mx4qu5ng",
    "name": "洋沙湖户外",
-   "photos": [
-    {
-     "n": "DSC08040.jpg",
-     "u": "photos/mx4qu5ng/mx4qui4aywf.jpg",
-     "t": "photos/mx4qu5ng/mx4qui4aywf_t2.jpg",
-     "d": 1796132397593,
-     "v": 2
-    },
-    {
-     "n": "DSC07976.jpg",
-     "u": "photos/mx4qu5ng/mx4qurrt38x.jpg",
-     "t": "photos/mx4qu5ng/mx4qurrt38x_t2.jpg",
-     "d": 1796132406646,
-     "v": 2
-    },
-    {
-     "n": "DSC07979.jpg",
-     "u": "photos/mx4qu5ng/mx4quyra5hi.jpg",
-     "t": "photos/mx4qu5ng/mx4quyra5hi_t2.jpg",
-     "d": 1796132418074,
-     "v": 2
-    },
-    {
-     "n": "DSC07982.jpg",
-     "u": "photos/mx4qu5ng/mx4qv7kq7wa.jpg",
-     "t": "photos/mx4qu5ng/mx4qv7kq7wa_t2.jpg",
-     "d": 1796132428526,
-     "v": 2
-    },
-    {
-     "n": "DSC07990.jpg",
-     "u": "photos/mx4qu5ng/mx4qvfn2tt5.jpg",
-     "t": "photos/mx4qu5ng/mx4qvfn2tt5_t2.jpg",
-     "d": 1796132439213,
-     "v": 2
-    },
-    {
-     "n": "DSC08023.jpg",
-     "u": "photos/mx4qu5ng/mx4qvnvxmvc.jpg",
-     "t": "photos/mx4qu5ng/mx4qvnvxmvc_t2.jpg",
-     "d": 1796132448405,
-     "v": 2
-    },
-    {
-     "n": "DSC08038.jpg",
-     "u": "photos/mx4qu5ng/mx4qvuz9alv.jpg",
-     "t": "photos/mx4qu5ng/mx4qvuz9alv_t2.jpg",
-     "d": 1796132458424,
-     "v": 2
-    }
-   ],
+   "photos": [],
    "created": "2026-12-01T13:39:28.924Z",
    "date": "2026-08-23"
   },
@@ -129,7 +79,8 @@
      "u": "photos/mx4qppu5/mx4qs1k64a1.jpg",
      "t": "photos/mx4qppu5/mx4qs1k64a1_t2.jpg",
      "d": 1796132280372,
-     "v": 2
+     "v": 2,
+     "r": 2
     },
     {
      "n": "DSC07670.jpg",
@@ -280,7 +231,8 @@
      "u": "photos/mx4q8tsz/mx4qbz53cpp.jpg",
      "t": "photos/mx4q8tsz/mx4qbz53cpp_t2.jpg",
      "d": 1796131529014,
-     "v": 2
+     "v": 2,
+     "r": 3
     }
    ],
    "created": "2026-12-01T13:22:53.795Z",
@@ -2386,7 +2338,7 @@
    "r": 4
   }
  ],
- "ts": 1796132458424,
+ "ts": 1796132469603,
  "logo": "data/logo-mx47hkqk.png",
  "repos": []
 }
