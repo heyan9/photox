@@ -121,7 +121,8 @@
      "u": "photos/mx4r0y4k/mx4r55k148i.jpg",
      "t": "photos/mx4r0y4k/mx4r55k148i_t2.jpg",
      "d": 1796132893359,
-     "v": 2
+     "v": 2,
+     "r": 2
     },
     {
      "n": "DSC07378.jpg",
@@ -2741,7 +2742,7 @@
    "r": 4
   }
  ],
- "ts": 1796133335213,
+ "ts": 1796133338518,
  "logo": "data/logo-mx47hkqk.png",
  "repos": []
 }
