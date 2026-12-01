@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>何岩相册</title>
+<meta name="theme-color" content="#ffffff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23056de8'/%3E%3Cpath d='M18 46c0-14 8-24 28-28-2 20-12 28-28 28z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="manifest" href='data:application/manifest+json,{"name":"何岩相册","short_name":"何岩","display":"standalone","start_url":".","background_color":"#ffffff","theme_color":"#056de8","icons":[{"src":"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%23056de8%27/%3E%3C/svg%3E","sizes":"any","type":"image/svg+xml"}]}'>
+<style>
+:root{--bg:#fff;--sf:rgba(255,255,255,.58);--ink:#121212;--mut:#76809a;--ln:rgba(5,109,232,.16);--ac:#056de8;--bad:#d93025;color-scheme:light;--glass:blur(18px) saturate(1.6)}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:#fff radial-gradient(700px 420px at 8% -8%,#cfe4ff,transparent 70%),radial-gradient(600px 460px at 100% 12%,#dcebff,transparent 70%),radial-gradient(520px 400px at 40% 105%,#e8f2ff,transparent 70%);background-attachment:fixed;color:var(--ink);font:15px/1.6 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);min-height:100vh}
+header{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid rgba(255,255,255,.7);position:sticky;top:0;background:rgba(255,255,255,.55);-webkit-backdrop-filter:var(--glass);backdrop-filter:var(--glass);box-shadow:0 1px 0 var(--ln);z-index:5}
+header b{font-size:19px;letter-spacing:.08em;flex:1;cursor:pointer;color:var(--ac)}
+main{max-width:1100px;margin:0 auto;padding:16px}
+button,input,textarea,select{font:inherit;color:inherit}
+button{background:rgba(255,255,255,.6);-webkit-backdrop-filter:var(--glass);backdrop-filter:var(--glass);border:1px solid rgba(5,109,232,.25);color:var(--ac);border-radius:10px;padding:7px 14px;cursor:pointer;transition:background .15s}button:hover{background:rgba(5,109,232,.1)}
+button.p{background:var(--ac);border-color:var(--ac);color:#fff}button.p:hover{background:#0559bd}
+button.d{color:var(--bad)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+input,textarea,select{width:100%;background:rgba(255,255,255,.7);-webkit-backdrop-filter:var(--glass);backdrop-filter:var(--glass);border:1px solid var(--ln);border-radius:10px;padding:9px 12px}
+textarea{min-height:70px;font-family:ui-monospace,monospace;font-size:13px}
+label{display:block;margin:12px 0 4px;color:var(--mut);font-size:13px}
+.card{background:var(--sf);-webkit-backdrop-filter:var(--glass);backdrop-filter:var(--glass);border:1px solid rgba(255,255,255,.85);border-radius:16px;padding:18px;margin-bottom:14px;box-shadow:0 8px 32px rgba(5,109,232,.09),inset 0 1px 0 rgba(255,255,255,.9)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.albums{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.al{cursor:pointer;padding:0;overflow:hidden}
+.al img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:var(--ln)}
+.al div{padding:10px 14px}
+.grid{columns:3 180px;column-gap:8px}
+.grid .ph{break-inside:avoid;margin-bottom:8px;position:relative;cursor:zoom-in}
+.grid img{width:100%;display:block;border-radius:6px;background:var(--ln);min-height:80px}
+.heart{position:absolute;right:6px;bottom:6px;background:rgba(0,0,0,.45);color:#fff;border:0;border-radius:20px;padding:2px 9px}
+.heart.on{background:var(--ac)}
+.mut{color:var(--mut);font-size:13px}
+.hero{padding:40px 0 20px}
+.hero h1{font-size:30px;margin:0 0 6px;letter-spacing:.08em;color:var(--ac)}
+#lb{position:fixed;inset:0;background:rgba(12,24,48,.82);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);z-index:20;display:none;flex-direction:column;color:#fff}
+#lb.show{display:flex}
+#lb .img{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+#lb img{max-width:100%;max-height:100%;object-fit:contain}
+#lb .bar{display:flex;gap:8px;justify-content:center;padding:12px 12px calc(12px + env(safe-area-inset-bottom));flex-wrap:wrap}
+#lb button{background:#ffffff22;border-color:#ffffff33;color:#fff}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:20px;z-index:30;display:none;max-width:90%}
+.bar2{height:6px;background:var(--ln);border-radius:3px;overflow:hidden;margin-top:8px}
+.bar2 i{display:block;height:100%;background:var(--ac);width:0}
+</style>
+</head>
+<body>
+<header><b id="logo">何岩相册</b><span id="hr" class="row"></span></header>
+<main id="app"></main>
+<div id="lb"><div class="img"><img id="lbi" alt=""></div><div class="bar" id="lbb"></div></div>
+<div id="toast"></div>
+<script>
+/* ===== 默认配置：部署后改这里，访客打开就不用再设置 ===== */
+const DEFAULTS={owner:'',repo:'photos',branch:'main'};
+const MIRRORS=['https://fastly.jsdelivr.net','https://gcore.jsdelivr.net','https://testingcf.jsdelivr.net','https://cdn.jsdelivr.net'];
+
+const $=s=>document.querySelector(s);
+const ls={g:(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},s:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const q=new URLSearchParams(location.search);
+let cfg={...DEFAULTS,provider:'github',imgbbKey:'',custom:{url:'',field:'file',headers:'{}',path:'data.url'},mirrors:MIRRORS.join('\n'),...ls.g('pc_cfg',{})};
+if(q.get('repo')){const[o,r]=q.get('repo').split('/');cfg.owner=o;cfg.repo=r;if(q.get('b'))cfg.branch=q.get('b');ls.s('pc_cfg',cfg)}
+let token=ls.g('pc_token',''),admin=false,user=null,data={albums:[]},sha=null,mi=0,view={t:'home'},list=[],cur=0;
+const mirrors=()=>cfg.mirrors.split('\n').map(s=>s.trim()).filter(Boolean);
+const save=()=>ls.s('pc_cfg',cfg);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function toast(m,ms=2600){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(toast.i);toast.i=setTimeout(()=>t.style.display='none',ms)}
+const b64=s=>btoa(unescape(encodeURIComponent(s)));
+const unb64=s=>decodeURIComponent(escape(atob(s.replace(/\n/g,''))));
+const blobB64=b=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result.split(',')[1]);f.readAsDataURL(b)});
+
+/* ===== GitHub API ===== */
+async function gh(path,opt={}){
+  const r=await fetch('https://api.github.com'+path,{...opt,headers:{Accept:'application/vnd.github+json',...(token?{Authorization:'Bearer '+token}:{}),...(opt.headers||{})}});
+  if(!r.ok){let m='';try{m=(await r.json()).message}catch(e){}throw new Error(r.status+' '+m)}
+  return r.status===204?null:r.json();
+}
+const rp=p=>`/repos/${cfg.owner}/${cfg.repo}${p}`;
+async function putFile(path,b64c,msg){
+  let s;try{s=(await gh(rp('/contents/'+path+'?ref='+cfg.branch))).sha}catch(e){}
+  return gh(rp('/contents/'+path),{method:'PUT',body:JSON.stringify({message:msg,content:b64c,branch:cfg.branch,...(s?{sha:s}:{})})});
+}
+async function delFile(path){
+  try{const f=await gh(rp('/contents/'+path+'?ref='+cfg.branch));await gh(rp('/contents/'+path),{method:'DELETE',body:JSON.stringify({message:'delete',sha:f.sha,branch:cfg.branch})})}catch(e){}
+}
+async function loadData(){
+  if(admin){
+    try{const f=await gh(rp('/contents/data/albums.json?ref='+cfg.branch));sha=f.sha;data=JSON.parse(unb64(f.content));return}
+    catch(e){if(!/404/.test(e.message))throw e;data={albums:[]};sha=null;return}
+  }
+  const p=`/gh/${cfg.owner}/${cfg.repo}@${cfg.branch}/data/albums.json?t=${Date.now()}`;
+  const urls=mirrors().map(m=>m+p).concat(`https://raw.githubusercontent.com/${cfg.owner}/${cfg.repo}/${cfg.branch}/data/albums.json`);
+  const tryOne=u=>new Promise((ok,no)=>{const c=new AbortController();setTimeout(()=>{c.abort();no()},6000);fetch(u,{signal:c.signal}).then(r=>r.ok?r.json():no()).then(ok,no)});
+  data=await Promise.any(urls.map(tryOne)).catch(()=>{throw new Error('读取相册数据失败：仓库还没有 data/albums.json，或所有镜像都连不上')});
+}
+async function saveData(){
+  const r=await putFile('data/albums.json',b64(JSON.stringify(data,null,1)),'update albums');
+  sha=r.content.sha;
+}
+function pu(u){return /^https?:/.test(u)?u:`${mirrors()[mi%mirrors().length]}/gh/${cfg.owner}/${cfg.repo}@${cfg.branch}/${u}`}
+function imgFail(el){ // 镜像失效时自动换下一个
+  const ms=mirrors();if(!ms.length||/^https?:/.test(el.dataset.u)&&!el.src.includes('/gh/'))return;
+  el.dataset.n=(+el.dataset.n||0)+1;if(+el.dataset.n>ms.length)return;
+  mi++;el.src=pu(el.dataset.u);
+}
+const im=(u,cls='')=>`<img loading="lazy" class="${cls}" data-u="${esc(u)}" src="${esc(pu(u))}" onerror="imgFail(this)" alt="">`;
+
+/* ===== 图片处理与上传 ===== */
+async function shrink(file,max,qual){
+  const bm=await createImageBitmap(file);const k=Math.min(1,max/Math.max(bm.width,bm.height));
+  const c=document.createElement('canvas');c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);
+  c.getContext('2d').drawImage(bm,0,0,c.width,c.height);
+  return new Promise(r=>c.toBlob(r,'image/jpeg',qual));
+}
+const getPath=(o,p)=>p.split('.').reduce((a,k)=>a?.[k],o);
+async function extUpload(blob,name){
+  if(cfg.provider==='imgbb'){
+    const fd=new FormData();fd.append('image',await blobB64(blob));
+    const r=await fetch('https://api.imgbb.com/1/upload?key='+encodeURIComponent(cfg.imgbbKey),{method:'POST',body:fd});
+    const j=await r.json();if(!j?.data?.url)throw new Error('imgbb 返回异常');return j.data.url;
+  }
+  const c=cfg.custom;const fd=new FormData();fd.append(c.field||'file',blob,name);
+  let h={};try{h=JSON.parse(c.headers||'{}')}catch(e){}
+  const r=await fetch(c.url,{method:'POST',body:fd,headers:h});
+  const t=await r.text();let u;try{u=getPath(JSON.parse(t),c.path)}catch(e){u=t.trim()}
+  if(!/^https?:/.test(u||''))throw new Error('图床没有返回图片地址');return u;
+}
+async function uploadPhoto(file,album){
+  const id=Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+  const main=await shrink(file,2400,.86);
+  if(cfg.provider==='github'){
+    const th=await shrink(file,520,.78),d=`photos/${album.id}/${id}`;
+    await putFile(d+'.jpg',await blobB64(main),'photo');
+    await putFile(d+'_t.jpg',await blobB64(th),'thumb');
+    return{n:file.name,u:d+'.jpg',t:d+'_t.jpg'};
+  }
+  const u=await extUpload(main,id+'.jpg');return{n:file.name,u,t:u};
+}
+async function testProvider(p){
+  const old=cfg.provider;cfg.provider=p;
+  try{
+    if(p==='github'){if(!cfg.owner||!token)throw 0;await gh(rp(''))}
+    else{
+      if(p==='imgbb'&&!cfg.imgbbKey)throw 0;if(p==='custom'&&!cfg.custom.url)throw 0;
+      const c=document.createElement('canvas');c.width=c.height=8;
+      await extUpload(await new Promise(r=>c.toBlob(r,'image/png')),'t.png');
+    }
+    return true;
+  }catch(e){return false}finally{cfg.provider=old}
+}
+
+/* ===== 登录 ===== */
+async function login(tk){
+  token=tk;
+  try{user=await gh('/user')}catch(e){token='';throw new Error('令牌无效：'+e.message)}
+  ls.s('pc_token',token);
+  if(!cfg.owner)cfg.owner=user.login;
+  try{const r=await gh(rp(''));admin=!!(r.permissions&&r.permissions.push)}catch(e){admin=cfg.owner===user.login}
+  save();
+}
+function logout(){token='';admin=false;user=null;ls.s('pc_token','');go({t:'home'})}
+
+/* ===== 视图 ===== */
+function go(v){view=v;render()}
+async function render(){
+  $('#hr').innerHTML=(admin?`<button onclick="go({t:'set'})">设置</button><button onclick="logout()">退出 ${esc(user.login)}</button>`:`<button onclick="go({t:'login'})">管理员登录</button>`);
+  const a=$('#app');
+  try{
+    if(view.t==='login')return a.innerHTML=`<div class="card"><h3>用 GitHub 账号登录</h3>
+<p class="mut">没有账号先去 <a href="https://github.com/signup" target="_blank" rel="noopener">github.com/signup</a> 注册。然后到 Settings → Developer settings → Fine-grained tokens 生成令牌（Repository 权限选 Contents: Read and write，Administration 选 Read and write 可用于新建仓库）。令牌只保存在这台设备的浏览器里。</p>
+<label>访问令牌</label><input id="tk" type="password" placeholder="github_pat_..." autocomplete="off">
+<label>仓库（用户名/仓库名）</label><input id="rp" value="${esc((cfg.owner||'')+'/'+cfg.repo)}">
+<div class="row" style="margin-top:14px"><button class="p" id="lg">登录</button></div></div>`,
+      $('#lg').onclick=async()=>{const[o,r]=$('#rp').value.split('/');if(o)cfg.owner=o.trim();if(r)cfg.repo=r.trim();try{await login($('#tk').value.trim());await loadData().catch(()=>{});go({t:'home'})}catch(e){toast(e.message)}};
+    if(view.t==='set')return setView(a);
+    if(view.t==='album')return albumView(a);
+    // home
+    if(!admin&&!window.dl){window.dl=1;if(cfg.owner){a.innerHTML='<p class="mut">加载中…</p>';await loadData().catch(e=>{view.err=e.message})}}
+    if(!cfg.owner&&!admin)return a.innerHTML='<div class="hero"><h1>何岩相册</h1><p class="mut">还没有设置仓库，请点右上角「管理员登录」。</p></div>';
+    const tb=admin?`<div class="row" style="margin-bottom:14px"><button class="p" onclick="newAlbum()">新建相册</button><button onclick="loadData().then(render)">刷新</button><span class="mut">${esc(cfg.owner)}/${esc(cfg.repo)} · 上传到 ${cfg.provider==='github'?'GitHub':cfg.provider}</span></div>`:'<div class="hero"><h1>何岩相册</h1></div>';
+    a.innerHTML=`${tb}${view.err?`<div class="card"><b style="color:var(--bad)">相册读取失败</b><p>${esc(view.err)}</p></div>`:''}<div class="albums">${data.albums.map(x=>`<div class="card al" onclick="openAlbum('${x.id}')" style="padding:0">${x.photos[0]?im(x.photos[0].t):'<div class="mut" style="padding:50px 0;text-align:center">空相册</div>'}<div><b>${esc(x.name)}</b><div class="mut">${x.photos.length} 张</div></div></div>`).join('')||(view.err?'':'<p class="mut">还没有相册。</p>')}</div>`;
+  }catch(e){a.innerHTML=`<div class="card"><b style="color:var(--bad)">出错了</b><p>${esc(e.message)}</p></div>`}
+}
+function openAlbum(id){go({t:'album',id})}
+async function newAlbum(){
+  const name=prompt('相册名称');if(!name)return;
+  data.albums.unshift({id:Date.now().toString(36),name,photos:[],created:new Date().toISOString()});
+  try{await saveData();toast('相册已创建');render()}catch(e){toast(e.message,4000)}
+}
+function shareLink(){const u=new URL(location.href);u.search='?repo='+cfg.owner+'/'+cfg.repo+'&b='+cfg.branch;return u.href}
+function albumView(a){
+  const al=data.albums.find(x=>x.id===view.id);if(!al)return go({t:'home'});
+  const pk=new Set(ls.g('pk_'+al.id,[]));list=al.photos;
+  a.innerHTML=`<div class="row" style="margin-bottom:12px"><button onclick="go({t:'home'})">返回</button><h2 style="margin:0;flex:1">${esc(al.name)}</h2><span class="mut">${al.photos.length} 张 · 已选 <b id="pc">${pk.size}</b></span><button onclick="copyPicks('${al.id}')">复制选片清单</button></div>
+${admin?`<div class="card"><div class="row"><input type="file" id="fi" accept="image/*" multiple style="flex:1"><button class="p" id="up">上传</button><button onclick="renameAlbum('${al.id}')">改名</button><button class="d" onclick="delAlbum('${al.id}')">删除相册</button></div><div class="bar2"><i id="pb"></i></div><div class="mut" id="ps"></div></div>`:''}
+<div class="grid">${al.photos.map((p,i)=>`<div class="ph" onclick="lb(${i})">${im(p.t)}<button class="heart ${pk.has(p.n)?'on':''}" onclick="event.stopPropagation();heart('${al.id}',${i},this)">${pk.has(p.n)?'♥ 已选':'♡'}</button></div>`).join('')||'<p class="mut">这个相册还没有照片。</p>'}</div>`;
+  if(admin)$('#up').onclick=()=>doUpload(al);
+}
+async function doUpload(al){
+  const fs=[...$('#fi').files];if(!fs.length)return toast('先选择照片');
+  let ok=0;
+  for(const f of fs){
+    $('#ps').textContent=`上传中 ${ok+1}/${fs.length}：${f.name}`;
+    try{al.photos.push(await uploadPhoto(f,al));ok++;$('#pb').style.width=(ok/fs.length*100)+'%'}
+    catch(e){
+      toast('上传失败：'+e.message,5000);
+      if(cfg.provider!=='github'&&confirm('当前图床上传失败，是否检测并一键切换到可用的图床？'))await autoFix();
+      break;
+    }
+  }
+  if(ok){try{await saveData();purge();toast(`已上传 ${ok} 张`)}catch(e){toast('保存相册索引失败：'+e.message,5000)}}
+  render();
+}
+function purge(){mirrors().slice(0,1).forEach(m=>{const h=new URL(m).hostname.replace(/^(fastly|gcore|testingcf)\./,'cdn.');fetch(`https://purge.jsdelivr.net/gh/${cfg.owner}/${cfg.repo}@${cfg.branch}/data/albums.json`,{mode:'no-cors'}).catch(()=>{})})}
+async function renameAlbum(id){const al=data.albums.find(x=>x.id===id),n=prompt('新名称',al.name);if(n){al.name=n;await saveData();render()}}
+async function delAlbum(id){
+  const al=data.albums.find(x=>x.id===id);if(!confirm(`删除「${al.name}」及其 ${al.photos.length} 张照片？不可恢复`))return;
+  toast('删除中…');for(const p of al.photos)for(const f of[p.u,p.t])if(!/^https?:/.test(f))await delFile(f);
+  data.albums=data.albums.filter(x=>x.id!==id);await saveData();go({t:'home'});
+}
+function heart(id,i,el){
+  const k='pk_'+id,s=new Set(ls.g(k,[])),n=list[i].n;s.has(n)?s.delete(n):s.add(n);ls.s(k,[...s]);
+  el.classList.toggle('on',s.has(n));el.textContent=s.has(n)?'♥ 已选':'♡';$('#pc').textContent=s.size;
+}
+function copyPicks(id){const s=ls.g('pk_'+id,[]).join('\n');if(!s)return toast('还没有选片');navigator.clipboard.writeText(s).then(()=>toast('已复制，发给摄影师即可'),()=>prompt('复制下面的清单',s))}
+function lb(i){
+  cur=i;const p=list[i],box=$('#lb');box.classList.add('show');
+  $('#lbi').dataset.u=p.u;$('#lbi').dataset.n=0;$('#lbi').src=pu(p.u);$('#lbi').onerror=function(){imgFail(this)};
+  $('#lbb').innerHTML=`<button onclick="lbn(-1)">上一张</button><span class="mut" style="align-self:center">${i+1}/${list.length}</span><button onclick="lbn(1)">下一张</button><button onclick="heartLb()">选 / 取消</button>${admin?'<button onclick="delPhoto()" style="color:#ff9b91">删除</button>':''}<button onclick="$('#lb').classList.remove('show')">关闭</button>`;
+}
+const lbn=d=>lb((cur+d+list.length)%list.length);
+function heartLb(){const el=document.querySelectorAll('.heart')[cur];heart(view.id,cur,el)}
+async function delPhoto(){
+  if(!confirm('删除这张照片？'))return;const al=data.albums.find(x=>x.id===view.id),p=al.photos[cur];
+  for(const f of[p.u,p.t])if(!/^https?:/.test(f))await delFile(f);
+  al.photos.splice(cur,1);await saveData();$('#lb').classList.remove('show');render();
+}
+document.addEventListener('keydown',e=>{if(!$('#lb').classList.contains('show'))return;if(e.key==='ArrowRight')lbn(1);if(e.key==='ArrowLeft')lbn(-1);if(e.key==='Escape')$('#lb').classList.remove('show')});
+
+/* ===== 设置（管理员） ===== */
+function setView(a){
+  a.innerHTML=`<div class="card"><h3>仓库</h3>
+<label>用户名/仓库名</label><input id="s_rp" value="${esc(cfg.owner+'/'+cfg.repo)}"><label>分支</label><input id="s_b" value="${esc(cfg.branch)}">
+<div class="row" style="margin-top:12px"><button onclick="saveSet()">保存</button><button onclick="initRepo()">一键创建仓库并开启 Pages</button></div></div>
+<div class="card"><h3>图床</h3><p class="mut">默认存到 GitHub 仓库，读取走国内 CDN 镜像。图床失效时点「检测并一键切换」，会依次测试已配置的图床，自动选第一个能用的。已经存在失效图床上的旧图无法找回，需要重新上传。</p>
+<label>当前图床</label><select id="s_p"><option value="github">GitHub（默认）</option><option value="imgbb">ImgBB</option><option value="custom">自定义图床</option></select>
+<label>ImgBB API Key（在 api.imgbb.com 免费获取）</label><input id="s_ik" value="${esc(cfg.imgbbKey)}">
+<label>自定义图床：上传地址</label><input id="s_cu" value="${esc(cfg.custom.url)}" placeholder="https://...">
+<label>文件字段名</label><input id="s_cf" value="${esc(cfg.custom.field)}">
+<label>请求头（JSON，可留空）</label><input id="s_ch" value="${esc(cfg.custom.headers)}">
+<label>返回 JSON 中图片地址的路径</label><input id="s_cp" value="${esc(cfg.custom.path)}">
+<div class="row" style="margin-top:12px"><button class="p" onclick="saveSet()">保存</button><button onclick="autoFix()">检测并一键切换</button><button class="d" onclick="resetStore()">重置为 GitHub</button></div><div id="st" class="mut"></div></div>
+<div class="card"><h3>国内加速镜像（每行一个，失效会自动换下一个）</h3><textarea id="s_m">${esc(cfg.mirrors)}</textarea>
+<div class="row" style="margin-top:12px"><button onclick="saveSet()">保存</button><button onclick="cfg.mirrors=MIRRORS.join('\\n');save();render()">恢复默认镜像</button></div></div>
+<div class="card"><h3>分享</h3><p class="mut">把这个链接发给别人，对方打开就能看到全部相册，不需要登录。</p><input readonly value="${esc(shareLink())}" onclick="this.select()"></div>`;
+  $('#s_p').value=cfg.provider;
+}
+function saveSet(){
+  const[o,r]=$('#s_rp').value.split('/');cfg.owner=(o||'').trim();cfg.repo=(r||'').trim();cfg.branch=$('#s_b').value.trim()||'main';
+  cfg.provider=$('#s_p').value;cfg.imgbbKey=$('#s_ik').value.trim();
+  cfg.custom={url:$('#s_cu').value.trim(),field:$('#s_cf').value.trim(),headers:$('#s_ch').value.trim()||'{}',path:$('#s_cp').value.trim()};
+  cfg.mirrors=$('#s_m').value;save();toast('已保存');
+}
+async function autoFix(){
+  if($('#s_p'))saveSet();
+  toast('检测中…',8000);
+  for(const p of['github','imgbb','custom']){if(await testProvider(p)){cfg.provider=p;save();toast('已切换到：'+p);return view.t==='set'?render():null}}
+  toast('没有可用的图床，请检查令牌或图床配置',5000);
+}
+function resetStore(){cfg.provider='github';save();toast('已重置为 GitHub');render()}
+async function initRepo(){
+  saveSet();if(!token)return toast('请先登录');
+  try{
+    try{await gh('/user/repos',{method:'POST',body:JSON.stringify({name:cfg.repo,auto_init:true,private:false,description:'photo gallery'})})}catch(e){if(!/422/.test(e.message))throw e}
+    const html=await (await fetch(location.href.split('?')[0])).text();
+    await putFile('index.html',b64(html),'add site');
+    try{await gh(rp('/pages'),{method:'POST',body:JSON.stringify({source:{branch:cfg.branch,path:'/'}})})}catch(e){}
+    toast(`完成：https://${cfg.owner}.github.io/${cfg.repo}/ 约一分钟后可访问`,7000);
+  }catch(e){toast('失败：'+e.message,6000)}
+}
+
+/* ===== 启动 ===== */
+$('#logo').onclick=()=>go({t:'home'});
+(async()=>{
+  if(token){try{await login(token);await loadData().catch(()=>{})}catch(e){token=''}}
+  render();
+})();
+</script>
+</body>
+</html>
