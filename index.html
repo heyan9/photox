@@ -131,7 +131,7 @@ header select.chip{color:var(--ac)}
 <div id="toast"></div>
 <script>
 /* ===== 默认配置：部署后改这里，访客打开就不用再设置 ===== */
-const DEFAULTS={owner:'heyan9',repo:'photox',branch:'main',api:'' /* 部署 worker.js 后把地址填这里，如 https://xxx.workers.dev */};
+const DEFAULTS={owner:'heyan9',repo:'photox',branch:'main',api:'https://photox.icemare7.workers.dev/' /* 部署 worker.js 后把地址填这里，如 https://xxx.workers.dev */};
 const DEFLINES=['Fastly|https://fastly.jsdelivr.net/gh/{o}/{r}@{b}/{p}','Gcore|https://gcore.jsdelivr.net/gh/{o}/{r}@{b}/{p}','Cloudflare|https://testingcf.jsdelivr.net/gh/{o}/{r}@{b}/{p}','Quantil|https://quantil.jsdelivr.net/gh/{o}/{r}@{b}/{p}','JsdMirror|https://cdn.jsdmirror.com/gh/{o}/{r}@{b}/{p}','JsdMirror CN|https://cdn.jsdmirror.cn/gh/{o}/{r}@{b}/{p}','BunnyCDN|https://jsdelivr.b-cdn.net/gh/{o}/{r}@{b}/{p}','Zzko|https://jsd.cdn.zzko.cn/gh/{o}/{r}@{b}/{p}','jsDelivr|https://cdn.jsdelivr.net/gh/{o}/{r}@{b}/{p}','OriginFastly|https://originfastly.jsdelivr.net/gh/{o}/{r}@{b}/{p}','Statically|https://cdn.statically.io/gh/{o}/{r}/{b}/{p}','GitHub Pages|https://{o}.github.io/{r}/{p}','GitHub Raw|https://raw.githubusercontent.com/{o}/{r}/{b}/{p}','代理 ghfast|https://ghfast.top/https://raw.githubusercontent.com/{o}/{r}/{b}/{p}','代理 gh-proxy|https://gh-proxy.com/https://raw.githubusercontent.com/{o}/{r}/{b}/{p}'].join('\n');
 const DEFLINKS=[{n:'姿势参考',u:'https://heyan9.github.io/posep/'}];
 
