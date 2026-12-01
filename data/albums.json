@@ -1,6 +1,13 @@
 {
  "albums": [
   {
+   "id": "mx4qppu5",
+   "name": "霸王茶姬",
+   "photos": [],
+   "created": "2026-12-01T13:36:01.805Z",
+   "date": "2026-08-13"
+  },
+  {
    "id": "mx4q8tsz",
    "name": "汨罗湿地公园",
    "photos": [
@@ -2223,7 +2230,7 @@
    "r": 4
   }
  ],
- "ts": 1796131998224,
+ "ts": 1796132161805,
  "logo": "data/logo-mx47hkqk.png",
  "repos": []
 }
