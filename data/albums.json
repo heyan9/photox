@@ -2022,7 +2022,8 @@
     {
      "n": "DSC08974.jpg",
      "u": "photos/mx4433en/mx474b99agh.jpg",
-     "t": "photos/mx4433en/mx474b99agh_t.jpg"
+     "t": "photos/mx4433en/mx474b99agh_t.jpg",
+     "r": 3
     },
     {
      "n": "人物.jpg",
@@ -2088,7 +2089,7 @@
    "created": "2026-12-01T03:02:34.751Z"
   }
  ],
- "ts": 1796131060948,
+ "ts": 1796131064194,
  "logo": "data/logo-mx47hkqk.png",
  "repos": []
 }
