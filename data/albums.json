@@ -578,7 +578,8 @@
      "u": "photos/mx4rg6fg/mx4s0zbxhca.jpg",
      "t": "photos/mx4rg6fg/mx4s0zbxhca_t2.jpg",
      "d": 1796134378938,
-     "v": 2
+     "v": 2,
+     "r": 2
     },
     {
      "n": "DSC08902.jpg",
@@ -3398,7 +3399,7 @@
    "r": 4
   }
  ],
- "ts": 1796134626761,
+ "ts": 1796134632537,
  "logo": "data/logo-mx47hkqk.png",
  "repos": []
 }
