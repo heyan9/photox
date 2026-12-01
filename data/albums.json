@@ -95,7 +95,8 @@
      "u": "photos/mx4q8tsz/mx4qbfoeffx.jpg",
      "t": "photos/mx4q8tsz/mx4qbfoeffx_t2.jpg",
      "d": 1796131504788,
-     "v": 2
+     "v": 2,
+     "r": 3
     },
     {
      "n": "DSC08381.jpg",
@@ -2217,7 +2218,7 @@
    "date": "2026-11-28"
   }
  ],
- "ts": 1796131567087,
+ "ts": 1796131574701,
  "logo": "data/logo-mx47hkqk.png",
  "repos": []
 }
