@@ -137,6 +137,20 @@ header .chip.u{max-width:130px;overflow:hidden;text-overflow:ellipsis;display:in
  .grid{gap:6px}.grid .ph{margin-bottom:6px}
 }
 #ft select.plain{appearance:none;-webkit-appearance:none;border:0;border-radius:0;background:transparent;box-shadow:none;width:auto;padding:0 2px;color:var(--ac);font-size:12px;cursor:pointer;text-decoration:underline dotted;-webkit-backdrop-filter:none;backdrop-filter:none}#ft a{color:var(--ac);text-decoration:none}
+.albums .al{position:relative;overflow:hidden;border-radius:14px;background:#dfeaf8}
+.al .ov{position:absolute;left:0;right:0;bottom:0;padding:34px 13px 11px;background:linear-gradient(transparent,rgba(0,0,0,.5));color:#fff;pointer-events:none}
+.al .ov b{display:block;font-weight:300;font-size:14px;letter-spacing:.1em;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.4)}
+.al .ov span{font-size:11px;font-weight:300;letter-spacing:.06em;opacity:.88}
+.grid .ph{position:relative}
+.mt{position:absolute;left:0;right:0;bottom:0;padding:16px 9px 5px;text-align:right;color:#fff;font-size:10px;font-weight:300;letter-spacing:.05em;background:linear-gradient(transparent,rgba(0,0,0,.38));border-radius:0 0 6px 6px;pointer-events:none;text-shadow:0 1px 2px rgba(0,0,0,.4)}
+@media(max-width:640px){
+ header{flex-wrap:nowrap;padding:8px 12px;gap:8px}
+ #logo{flex:0 0 auto}#logo img{height:34px;width:34px;max-width:none;object-fit:cover;border-radius:10px}
+ #nv{order:0;flex:1 1 auto;min-width:0;padding-right:16px;-webkit-mask-image:linear-gradient(90deg,#000 86%,transparent);mask-image:linear-gradient(90deg,#000 86%,transparent)}
+ #hr{margin-left:0;flex:0 0 auto;gap:6px}
+ header .chip{padding:6px 11px;font-size:13px}
+ .al .ov{padding:28px 10px 9px}.al .ov b{font-size:13px}
+}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -181,14 +195,15 @@ const snd=(t='tap',k=0)=>{if(mute())return;try{const c=ac(),at=c.currentTime;
   else if(t==='err'){tone(220,150,.16,'sawtooth',.08,at);tone(200,120,.18,'sawtooth',.08,at+.14)}
 }catch(e){}};
 document.addEventListener('click',e=>{if(e.target.closest('.al'))snd('open');else if(e.target.closest('button,.chip'))snd('tap')},true);
-const togSnd=()=>{ls.s('pc_mute',!ls.g('pc_mute',false));render()};
+const togSnd=()=>{if(document.activeElement)document.activeElement.blur();ls.s('pc_mute',!ls.g('pc_mute',false));render();if(!mute())snd('ok')};
 let sortA=ls.g('pc_sortA','new'),sortP=ls.g('pc_sortP','rate');const curSort=()=>view.t==='album'?sortP:sortA;
 const setSort=v=>{if(view.t==='album'){sortP=v;ls.s('pc_sortP',v)}else{sortA=v;ls.s('pc_sortA',v)}render()};
 const sortSel=()=>'';
 const sortBtn=()=>{const m=curSort();return `<button class="ic sbh" onclick="setSort('${m==='new'?'rate':'new'}')" title="${view.t==='album'?'相册内图片':'相册'}排序：${m==='new'?'最新优先':'评分优先'}，点击切换">${m==='new'?'最新':'评分'}</button>`};
 const adate=a=>a.date||(a.created||'').slice(0,10);
 const sortAlbums=a=>a.slice().sort((x,y)=>(sortA==='rate'?(y.r||0)-(x.r||0):0)||adate(y).localeCompare(adate(x))||(y.created||'').localeCompare(x.created||''));
-const sortPhotos=a=>a.map((p,i)=>[p,i]).sort((x,y)=>(sortP==='rate'?(y[0].r||0)-(x[0].r||0):0)||y[1]-x[1]).map(x=>x[0]);
+const orient=p=>p.w&&p.h&&p.h>p.w?1:0;
+const sortPhotos=a=>a.map((p,i)=>[p,i]).sort((x,y)=>orient(x[0])-orient(y[0])||(sortP==='rate'?(y[0].r||0)-(x[0].r||0):0)||y[1]-x[1]).map(x=>x[0]);
 const stars=(r,fn)=>[1,2,3,4,5].map(n=>`<span class="st ${n<=r?'on':''}" ${admin?`onclick="${fn}(${n})" style="cursor:pointer;padding:0 2px"`:''}>★</span>`).join('');
 const queueSave=R=>{(queueSave.s=queueSave.s||new Set).add(R);clearTimeout(queueSave.t);queueSave.t=setTimeout(async()=>{const rs=[...queueSave.s];queueSave.s.clear();for(const r of rs)try{await saveData(r);snd('ok')}catch(e){toast('评分保存失败：'+e.message,4000)}},1200)};
 const b64=s=>btoa(unescape(encodeURIComponent(s)));
@@ -248,14 +263,14 @@ function paintLogo(){const el=$('#logo');if(!el)return;
   const ic=document.querySelector('link[rel=icon]');if(ic&&data.logo)ic.href=pu(data.logo)}
 function paintHeader(){
   const sel=ls.g('pc_line',null);
-  $('#nv').innerHTML=`<button class="chip c1" onclick="go({t:'home'})">首页</button><button class="chip c2" onclick="go({t:'rank'})">评分榜</button>${admin?'<button class="chip c1" onclick="go({t:\'files\'})">暂存</button>':''}`+(data.links||DEFLINKS).map(l=>`<a class="chip c3" href="${esc(l.u)}" target="_blank" rel="noopener">${esc(l.n)}</a>`).join('');
-  $('#hr').innerHTML=`${sortBtn()}<button class="ic" onclick="togSnd()" aria-label="音效">${ls.g('pc_mute',false)?'🔇':'🔊'}</button>`+(user?`${admin?'<button class="chip c4" onclick="go({t:\'set\'})">设置</button>':''}<button class="chip c1 u" onclick="logout()">${esc(user.login)} · 退出</button>`:`<button class="chip c4" onclick="${cfg.api?'ghLogin()':'go({t:\'login\'})'}">登录</button>`);
+  $('#nv').innerHTML=`<button class="chip c1" onclick="go({t:'home'})">首页</button><button class="chip c2" onclick="go({t:'rank'})">评分榜</button>${admin?'<button class="chip c1" onclick="go({t:\'files\'})">暂存</button><button class="chip c1" onclick="go({t:\'set\'})">设置</button>':''}`+(data.links||DEFLINKS).map(l=>`<a class="chip c3" href="${esc(l.u)}" target="_blank" rel="noopener">${esc(l.n)}</a>`).join('');
+  $('#hr').innerHTML=`${sortBtn()}`+(user?`<button class="chip c1 u" onclick="logout()">${esc(user.login)} · 退出</button>`:`<button class="chip c4" onclick="go({t:'login'})">登录</button>`);
   paintFooter();
 }
 const FT={ms:null,sv:undefined,ok:false};
 function paintFooter(){const el=$('#ft');if(!el)return;if(document.activeElement&&document.activeElement.closest&&document.activeElement.closest('#ft'))return;
   const L=lines(),sel=ls.g('pc_line',null),i=mi%(L.length||1),dot=v=>`<i style="color:${v==null?'#9aa7bd':v<400?'#056de8':v<1200?'#6cb2ff':'#9aa7bd'}">●</i>`;
-  el.innerHTML=`<div>线路 <select class="plain" onchange="setLine(this.value)" title="切换线路"><option value="auto"${sel===null?' selected':''}>自动（当前 ${esc((L[i]||{}).n||'-')}）</option>${L.map((l,k)=>`<option value="${k}"${sel===k?' selected':''}>${esc(l.n)}</option>`).join('')}</select>${FT.ok?' '+dot(FT.ms)+' '+(FT.ms==null?'不可用':FT.ms+'ms'):''}${cfg.api&&FT.ok?` · ${dot(FT.sv)} 服务 ${FT.sv==null?'不可用':FT.sv+'ms'}`:''} · <a href="https://heyan9.github.io" target="_blank" rel="noopener">何岩主页</a></div>`}
+  el.innerHTML=`<div>线路 <select class="plain" onchange="setLine(this.value)" title="切换线路"><option value="auto"${sel===null?' selected':''}>自动（当前 ${esc((L[i]||{}).n||'-')}）</option>${L.map((l,k)=>`<option value="${k}"${sel===k?' selected':''}>${esc(l.n)}</option>`).join('')}</select>${FT.ok?' '+dot(FT.ms)+' '+(FT.ms==null?'不可用':FT.ms+'ms'):''}${cfg.api&&FT.ok?` · ${dot(FT.sv)} 服务 ${FT.sv==null?'不可用':FT.sv+'ms'}`:''} · <a href="https://heyan9.github.io" target="_blank" rel="noopener">何岩主页</a> · <a href="#" onclick="togSnd();return false">音效 ${mute()?'关':'开'}</a></div>`}
 function setLine(v){ls.s('pc_line',v==='auto'?null:+v);mi=v==='auto'?0:+v;render()}
 async function saveLinks(){
   data.links=$('#s_lk').value.split('\n').map(x=>x.trim()).filter(Boolean).map(x=>{const i=x.indexOf('|');return{n:x.slice(0,i).trim(),u:x.slice(i+1).trim()}}).filter(l=>l.n&&/^https?:\/\//.test(l.u));
@@ -289,16 +304,38 @@ async function extUpload(blob,name){
   const t=await r.text();let u;try{u=getPath(JSON.parse(t),c.path)}catch(e){u=t.trim()}
   if(!/^https?:/.test(u||''))throw new Error('图床没有返回图片地址');return u;
 }
+async function readExif(file){
+  try{const v=new DataView(await file.slice(0,262144).arrayBuffer());if(v.getUint16(0)!==0xFFD8)return{};
+    let o=2;while(o<v.byteLength-4){const m=v.getUint16(o);if(m===0xFFE1){if(v.getUint32(o+4)===0x45786966)return parseTiff(v,o+10);o+=2+v.getUint16(o+2)}else if((m&0xFF00)===0xFF00)o+=2+v.getUint16(o+2);else break}}
+  catch(e){}return{}
+}
+function parseTiff(v,t){
+  const le=v.getUint16(t)===0x4949,u16=o=>v.getUint16(o,le),u32=o=>v.getUint32(o,le),out={};
+  const val=(ty,n,vo)=>{const sz={1:1,2:1,3:2,4:4,5:8,7:1,10:8}[ty]||1,off=sz*n>4?t+u32(vo):vo;
+    if(ty===2){let r='';for(let i=0;i<n-1;i++)r+=String.fromCharCode(v.getUint8(off+i));return r.trim()}
+    if(ty===3)return u16(off);if(ty===4)return u32(off);if(ty===5)return u32(off)/u32(off+4);if(ty===10)return v.getInt32(off,le)/v.getInt32(off+4,le)};
+  const ifd=(off,fn)=>{const n=u16(t+off);for(let i=0;i<n;i++){const e=t+off+2+i*12;fn(u16(e),u16(e+2),u32(e+4),e+8)}};
+  let ex=0;ifd(u32(t+4),(g,ty,n,vo)=>{if(g===0x110)out.cam=val(ty,n,vo);if(g===0x8769)ex=u32(vo)});
+  if(ex)ifd(ex,(g,ty,n,vo)=>{if(g===0x829A)out.t=val(ty,n,vo);if(g===0x829D)out.f=val(ty,n,vo);if(g===0x8827)out.iso=val(ty,n,vo);if(g===0x920A)out.fl=val(ty,n,vo);if(g===0xA434)out.lens=val(ty,n,vo)});
+  return out;
+}
+const metaTxt=p=>{if(p.m)return p.m;const x=p.x;if(!x)return'';const a=[];if(x.f)a.push('f/'+(+x.f).toFixed(1).replace(/\.0$/,''));if(x.t)a.push(x.t<1?'1/'+Math.round(1/x.t)+'s':x.t+'s');if(x.iso)a.push('ISO '+x.iso);if(x.fl)a.push(Math.round(x.fl)+'mm');return a.join(' · ')};
+const metaFull=p=>[metaTxt(p),!p.m&&p.x&&p.x.cam].filter(Boolean).join(' · ');
+async function measure(al,miss){let n=0;
+  await Promise.all(miss.map(p=>new Promise(res=>{const im=new Image();im.onload=()=>{p.w=im.naturalWidth;p.h=im.naturalHeight;n++;res()};im.onerror=()=>res();im.src=pu(p.t,al._R)})));
+  if(n){try{await saveData(al._R);toast('已按横竖整理');render()}catch(e){}}
+}
+async function editMeta(){const p=list[cur],al=findAl(p);if(!al)return;const v=prompt('照片资料（如 f/2.8 · 1/500s · ISO 100 · 85mm，留空=用自动读取的）',metaTxt(p));if(v===null)return;p.m=v.trim()||undefined;try{await saveData(al._R);lbBar();render();toast('已保存')}catch(e){toast('保存失败：'+e.message,5000)}}
 async function uploadPhoto(file,album){
   const id=Date.now().toString(36)+Math.random().toString(36).slice(2,5);
-  const main=await shrink(file,3000,.9);
+  const main=await shrink(file,3000,.9),xb=await createImageBitmap(main),w=xb.width,h=xb.height,ex=await readExif(file),x=Object.keys(ex).length?ex:undefined;
   if(cfg.provider==='github'){
     const th=await shrink(file,900,.86),d=`photos/${album.id}/${id}`;
     await putFile(d+'.jpg',await blobB64(main),'photo',album._R);
     await putFile(d+'_t2.jpg',await blobB64(th),'thumb',album._R);
-    return{n:file.name,u:d+'.jpg',t:d+'_t2.jpg',d:Date.now(),v:2};
+    return{n:file.name,u:d+'.jpg',t:d+'_t2.jpg',d:Date.now(),v:2,w,h,x};
   }
-  const u=await extUpload(main,id+'.jpg');return{n:file.name,u,t:u,d:Date.now(),v:2};
+  const u=await extUpload(main,id+'.jpg');return{n:file.name,u,t:u,d:Date.now(),v:2,w,h,x};
 }
 async function testProvider(p){
   const old=cfg.provider;cfg.provider=p;
@@ -349,8 +386,8 @@ async function render(){
     // home
     if(!cfg.owner&&!admin)return a.innerHTML='<p class="mut">还没有设置仓库，请点右上角「管理员」。</p>';
     const tb=admin?`<div class="row" style="margin-bottom:12px"><button class="p" onclick="newAlbum()">新建相册</button><button onclick="loadData().then(render)">刷新</button>${sortSel()}</div>`:`<div class="row" style="margin-bottom:12px">${sortSel()}</div>`;
-    const cv=x=>{const c=x.photos.slice().sort((p,q)=>(q.r||0)-(p.r||0))[0];return c?im(c.t,'',x._R):'<div class="mut" style="padding:50px 0;text-align:center">空相册</div>'};
-    a.innerHTML=`${tb}${view.err?`<div class="card"><b style="color:var(--bad)">相册读取失败</b><p>${esc(view.err)}</p>${diagHtml()}<button class="p" onclick="window.dataOK=0;render()">重试</button></div>`:''}<div class="albums">${sortAlbums(data.albums).map(x=>`<div class="card al" onclick="openAlbum('${x.id}')" style="padding:0">${cv(x)}${x.r?`<span class="rt">★${x.r}</span>`:''}<div><b>${esc(x.name)}</b><div class="mut">${adate(x)} · ${x.photos.length} 张</div></div></div>`).join('')||(view.err?'':`<div class="card"><b>读到了数据，但里面没有相册</b><p class="mut">如果你确定建过相册，多半是读到了旧缓存，或相册保存时失败了。各线路读取情况：</p>${diagHtml()}</div>`)}</div><div class="card" id="usage" style="margin-top:14px"><span class="mut">正在读取占用…</span></div>`;showUsage();
+    const cv=x=>{const c=x.photos.slice().sort((p,q)=>(q.r||0)-(p.r||0))[0];return c?im(c.t,'',x._R):'<div style="aspect-ratio:4/3;background:linear-gradient(135deg,#eaf3ff,#cfe4ff)"></div>'};
+    a.innerHTML=`${tb}${view.err?`<div class="card"><b style="color:var(--bad)">相册读取失败</b><p>${esc(view.err)}</p>${diagHtml()}<button class="p" onclick="window.dataOK=0;render()">重试</button></div>`:''}<div class="albums">${sortAlbums(data.albums).map(x=>`<div class="card al" onclick="openAlbum('${x.id}')" style="padding:0">${cv(x)}${x.r?`<span class="rt">★${x.r}</span>`:''}<div class="ov"><b>${esc(x.name)}</b><span>${adate(x)} · ${x.photos.length} 张</span></div></div>`).join('')||(view.err?'':`<div class="card"><b>读到了数据，但里面没有相册</b><p class="mut">如果你确定建过相册，多半是读到了旧缓存，或相册保存时失败了。各线路读取情况：</p>${diagHtml()}</div>`)}</div><div class="card" id="usage" style="margin-top:14px"><span class="mut">正在读取占用…</span></div>`;showUsage();
   }catch(e){a.innerHTML=`<div class="card"><b style="color:var(--bad)">出错了</b><p>${esc(e.message)}</p></div>`}
 }
 function openAlbum(id){go({t:'album',id})}
@@ -367,10 +404,11 @@ function albumView(a){
   window.upOpen=false;window.curAl=al;
   const pk=new Set(ls.g('pk_'+al.id,[]));list=sortPhotos(al.photos);
   a.innerHTML=`<div class="row" style="margin-bottom:10px"><button onclick="goBack()">返回</button><h2 style="margin:0;flex:1;min-width:120px;font-size:18px">${esc(al.name)}</h2><span id="ar">${stars(al.r||0,'rateAl')}</span></div>
-<div class="row" style="margin-bottom:12px"><span class="mut">${admin?`<input type="date" value="${adate(al)}" onchange="setDateV('${al.id}',this.value)" style="width:auto;padding:4px 8px">`:adate(al)} · ${al.photos.length} 张 · 已选 <b id="pc">${pk.size}</b></span>${sortSel()}<button onclick="copyPicks('${al.id}')">复制选片清单</button>${admin?`<button class="p" onclick="togUp()">上传照片</button><button onclick="renameAlbum('${al.id}')">改名</button><button class="d" onclick="delAlbum('${al.id}')">删除相册</button>`:''}</div>
+<div class="row" style="margin-bottom:12px"><span class="mut">${admin?`<input type="date" value="${adate(al)}" onchange="setDateV('${al.id}',this.value)" style="width:auto;padding:4px 8px">`:adate(al)} · ${al.photos.length} 张</span>${admin?`<button class="p" onclick="togUp()">上传照片</button><button onclick="renameAlbum('${al.id}')">改名</button><button class="d" onclick="delAlbum('${al.id}')">删除相册</button>`:''}</div>
 ${admin?`<div class="card" id="upbox" style="display:none"><div id="dz"><input type="file" id="fi" accept="image/*" multiple hidden><b>把图片拖到这里</b>，或 <a href="#" id="pick">点击选择</a>，或直接按 Ctrl+V 粘贴</div><div class="bar2"><i id="pb"></i></div><div class="mut" id="ps"></div></div>`:''}
 <div class="grid" id="gd"></div>${list.length?'':'<p class="mut">这个相册还没有照片。</p>'}`;
-  mountGrid($('#gd'),list,(p,i)=>`<div class="ph" onclick="lb(${i})">${im(p.t,'',al._R)}${p.r?`<span class="rt">★${p.r}</span>`:''}<button class="heart ${pk.has(p.n)?'on':''}" onclick="event.stopPropagation();heart('${al.id}',${i},this)">${pk.has(p.n)?'♥ 已选':'♡'}</button></div>`);
+  mountGrid($('#gd'),list,(p,i)=>`<div class="ph" onclick="lb(${i})">${im(p.t,'',al._R)}${p.r?`<span class="rt">★${p.r}</span>`:''}${metaTxt(p)?`<span class="mt">${esc(metaTxt(p))}</span>`:''}</div>`);
+  if(admin&&!window.measuring){const miss=al.photos.filter(p=>!p.w);if(miss.length){window.measuring=1;measure(al,miss).finally(()=>{window.measuring=0})}}
   if(admin){const dz=$('#dz'),fi=$('#fi');
     $('#pick').onclick=e=>{e.preventDefault();fi.click()};dz.onclick=e=>{if(e.target.id!=='pick')fi.click()};
     fi.onchange=()=>doUpload(al,[...fi.files]);
@@ -422,9 +460,9 @@ function lb(i){
   im2.dataset.u=p.u;im2.dataset.n=0;im2.dataset.r=Math.max(0,RS.indexOf(R));im2.src=pu(p.u,R);im2.onerror=function(){imgFail(this)};lbBar();$('#lbs').classList.remove('on');$('#lbs').innerHTML='';if(cfg.api)loadSocial(p);
 }
 function lbBar(){const p=list[cur],r=p.r||0,al=view.t==='album',S=SC[skey(p)],rs=S&&S.ratings?Object.values(S.ratings):[],avg=rs.length?rs.reduce((a,b)=>a+b,0)/rs.length:0,mine=S&&user&&S.ratings&&S.ratings[user.login]||0,star=(f,n,c)=>[1,2,3,4,5].map(k=>`<button onclick="${f}(${k})" style="color:${c}">${k<=n?'★':'☆'}</button>`).join('');
-  $('#lbb').innerHTML=(admin?`<div class="stars"><span class="lt">管理员评分</span>${star('rate',r,'#ffd36b')}</div>`:(r?`<span class="lt" style="align-self:center">管理员评分 ★${r}</span>`:''))
+  $('#lbb').innerHTML=(metaFull(p)?`<span class="lt" style="width:100%;text-align:center;font-weight:300;letter-spacing:.04em">${esc(metaFull(p))}</span>`:'')+(admin?`<div class="stars"><span class="lt">管理员评分</span>${star('rate',r,'#ffd36b')}</div>`:(r?`<span class="lt" style="align-self:center">管理员评分 ★${r}</span>`:''))
    +(cfg.api?`<div class="stars"><span class="lt">访客评分 ${rs.length?avg.toFixed(1)+'（'+rs.length+'人）':'暂无'}</span>${star('rateMe',mine,'#8fd0ff')}</div><button onclick="togCm()">留言${S?'（'+(S.comments||[]).length+'）':''}</button>`:'')
-   +`<button class="p" onclick="dl()">下载</button>`+(admin&&al?'<button onclick="delPhoto()" style="color:#9cc9ff">删除</button>':'')}
+   +`<button class="p" onclick="dl()">下载</button>`+(admin&&al?'<button onclick="editMeta()">资料</button>':'')+(admin&&al?'<button onclick="delPhoto()" style="color:#9cc9ff">删除</button>':'')}
 const hideLb=()=>{if($('#lb').classList.contains('show'))snd('close');$('#lb').classList.remove('show')},closeLb=()=>history.state&&history.state.lb?history.back():hideLb();
 function rate(n){snd('star',n-1);const p=list[cur];p.r=p.r===n?0:n;lbBar();const al=findAl(p);if(al)queueSave(al._R)}
 const lbn=d=>{snd('nav');lb((cur+d+list.length)%list.length)};
