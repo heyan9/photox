@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>何岩相册</title>
+<script>try{var t=JSON.parse(localStorage.getItem('pc_theme'));document.documentElement.dataset.theme=(t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches))?'dark':'light'}catch(e){}</script>
 <meta name="theme-color" content="#ffffff">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -151,6 +152,32 @@ header .chip.u{max-width:130px;overflow:hidden;text-overflow:ellipsis;display:in
  header .chip{padding:6px 11px;font-size:13px}
  .al .ov{padding:28px 10px 9px}.al .ov b{font-size:13px}
 }
+.albums{display:grid;columns:auto;column-gap:normal;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.albums .al{margin-bottom:0}
+.albums>.card:not(.al),.albums>p{grid-column:1/-1}
+.al img{aspect-ratio:4/5;height:auto;width:100%;object-fit:cover;display:block;min-height:0}
+.al .ov b{font-weight:700;font-size:14px;letter-spacing:.06em}
+.al .ov span{font-weight:300}
+#lbi{transition:opacity .6s ease,transform .08s}
+@media(max-width:640px){.albums{grid-template-columns:repeat(2,1fr);gap:8px}}
+html[data-theme=dark]{--bg:#0e1217;--sf:rgba(28,36,48,.62);--ink:#e9eef6;--mut:#8f9bb0;--ln:rgba(110,168,255,.2);--ac:#4da3ff;--bad:#4da3ff;color-scheme:dark}
+html[data-theme=dark] body{background:#0e1217 radial-gradient(700px 420px at 8% -8%,#12263f,transparent 70%),radial-gradient(600px 460px at 100% 12%,#10223a,transparent 70%),radial-gradient(520px 400px at 40% 105%,#0f1d30,transparent 70%);background-attachment:fixed}
+html[data-theme=dark] header{background:rgba(14,18,23,.8);box-shadow:0 1px 0 var(--ln),0 8px 24px rgba(0,0,0,.35)}
+html[data-theme=dark] button{background:rgba(255,255,255,.06);border-color:rgba(77,163,255,.35)}
+html[data-theme=dark] button:hover{background:rgba(77,163,255,.16)}
+html[data-theme=dark] button.p{background:linear-gradient(135deg,#3b9bff,#056de8);border-color:transparent;color:#fff}
+html[data-theme=dark] input,html[data-theme=dark] textarea,html[data-theme=dark] select{background:rgba(255,255,255,.07);border-color:var(--ln);color:var(--ink)}
+html[data-theme=dark] .card{border-color:rgba(255,255,255,.08);box-shadow:0 8px 32px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.05)}
+html[data-theme=dark] header .c1{background:rgba(77,163,255,.18);color:#8ec5ff}
+html[data-theme=dark] header .c3{background:rgba(255,255,255,.07);color:#8ec5ff;box-shadow:inset 0 0 0 1.5px rgba(77,163,255,.4)}
+html[data-theme=dark] header .c3:hover{background:#056de8;color:#fff}
+html[data-theme=dark] header .ic{background:rgba(77,163,255,.18);color:#8ec5ff}
+html[data-theme=dark] header .c2,html[data-theme=dark] header .sbh{background:#ff8a1f;color:#fff}
+html[data-theme=dark] header .c4{background:linear-gradient(135deg,#3b9bff,#056de8);color:#fff}
+html[data-theme=dark] header select option{color:#e9eef6;background:#1a2432}
+html[data-theme=dark] #ft select.plain{background:transparent;color:var(--ac)}
+html[data-theme=dark] .albums .al{background:#1a2432}
+html[data-theme=dark] .bar2{background:rgba(77,163,255,.18)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -203,7 +230,7 @@ const sortBtn=()=>{const m=curSort();return `<button class="ic sbh" onclick="set
 const adate=a=>a.date||(a.created||'').slice(0,10);
 const sortAlbums=a=>a.slice().sort((x,y)=>(sortA==='rate'?(y.r||0)-(x.r||0):0)||adate(y).localeCompare(adate(x))||(y.created||'').localeCompare(x.created||''));
 const orient=p=>p.w&&p.h&&p.h>p.w?1:0;
-const sortPhotos=a=>a.map((p,i)=>[p,i]).sort((x,y)=>orient(x[0])-orient(y[0])||(sortP==='rate'?(y[0].r||0)-(x[0].r||0):0)||y[1]-x[1]).map(x=>x[0]);
+const sortPhotos=a=>a.map((p,i)=>[p,i]).sort((x,y)=>(sortP==='rate'?(y[0].r||0)-(x[0].r||0)||orient(x[0])-orient(y[0]):0)||y[1]-x[1]).map(x=>x[0]);
 const stars=(r,fn)=>[1,2,3,4,5].map(n=>`<span class="st ${n<=r?'on':''}" ${admin?`onclick="${fn}(${n})" style="cursor:pointer;padding:0 2px"`:''}>★</span>`).join('');
 const queueSave=R=>{(queueSave.s=queueSave.s||new Set).add(R);clearTimeout(queueSave.t);queueSave.t=setTimeout(async()=>{const rs=[...queueSave.s];queueSave.s.clear();for(const r of rs)try{await saveData(r);snd('ok')}catch(e){toast('评分保存失败：'+e.message,4000)}},1200)};
 const b64=s=>btoa(unescape(encodeURIComponent(s)));
@@ -270,7 +297,7 @@ function paintHeader(){
 const FT={ms:null,sv:undefined,ok:false};
 function paintFooter(){const el=$('#ft');if(!el)return;if(document.activeElement&&document.activeElement.closest&&document.activeElement.closest('#ft'))return;
   const L=lines(),sel=ls.g('pc_line',null),i=mi%(L.length||1),dot=v=>`<i style="color:${v==null?'#9aa7bd':v<400?'#056de8':v<1200?'#6cb2ff':'#9aa7bd'}">●</i>`;
-  el.innerHTML=`<div>线路 <select class="plain" onchange="setLine(this.value)" title="切换线路"><option value="auto"${sel===null?' selected':''}>自动（当前 ${esc((L[i]||{}).n||'-')}）</option>${L.map((l,k)=>`<option value="${k}"${sel===k?' selected':''}>${esc(l.n)}</option>`).join('')}</select>${FT.ok?' '+dot(FT.ms)+' '+(FT.ms==null?'不可用':FT.ms+'ms'):''}${cfg.api&&FT.ok?` · ${dot(FT.sv)} 服务 ${FT.sv==null?'不可用':FT.sv+'ms'}`:''} · <a href="https://heyan9.github.io" target="_blank" rel="noopener">何岩主页</a> · <a href="#" onclick="togSnd();return false">音效 ${mute()?'关':'开'}</a></div>`}
+  el.innerHTML=`<div>线路 <select class="plain" onchange="setLine(this.value)" title="切换线路"><option value="auto"${sel===null?' selected':''}>自动（当前 ${esc((L[i]||{}).n||'-')}）</option>${L.map((l,k)=>`<option value="${k}"${sel===k?' selected':''}>${esc(l.n)}</option>`).join('')}</select>${FT.ok?' '+dot(FT.ms)+' '+(FT.ms==null?'不可用':FT.ms+'ms'):''}${cfg.api&&FT.ok?` · ${dot(FT.sv)} 服务 ${FT.sv==null?'不可用':FT.sv+'ms'}`:''} · <a href="https://heyan9.github.io" target="_blank" rel="noopener">何岩主页</a> · <a href="#" onclick="togSnd();return false">音效 ${mute()?'关':'开'}</a> · <a href="#" onclick="togTheme();return false">${isDark()?'浅色模式':'深色模式'}</a></div>`}
 function setLine(v){ls.s('pc_line',v==='auto'?null:+v);mi=v==='auto'?0:+v;render()}
 async function saveLinks(){
   data.links=$('#s_lk').value.split('\n').map(x=>x.trim()).filter(Boolean).map(x=>{const i=x.indexOf('|');return{n:x.slice(0,i).trim(),u:x.slice(i+1).trim()}}).filter(l=>l.n&&/^https?:\/\//.test(l.u));
@@ -321,6 +348,8 @@ function parseTiff(v,t){
 }
 const metaTxt=p=>{if(p.m)return p.m;const x=p.x;if(!x)return'';const a=[];if(x.f)a.push('f/'+(+x.f).toFixed(1).replace(/\.0$/,''));if(x.t)a.push(x.t<1?'1/'+Math.round(1/x.t)+'s':x.t+'s');if(x.iso)a.push('ISO '+x.iso);if(x.fl)a.push(Math.round(x.fl)+'mm');return a.join(' · ')};
 const metaFull=p=>[metaTxt(p),!p.m&&p.x&&p.x.cam].filter(Boolean).join(' · ');
+function startShow(){if(!list.length)return toast('相册里还没有照片');window.showOn=true;window.showMode=true;lb(0);const l=$('#lb');if(l.requestFullscreen)l.requestFullscreen().catch(()=>{})}
+function togShow(){window.showOn=!window.showOn;clearTimeout(window.showT);if(window.showOn)window.showT=setTimeout(()=>lbn(1),600);lbBar()}
 async function measure(al,miss){let n=0;
   await Promise.all(miss.map(p=>new Promise(res=>{const im=new Image();im.onload=()=>{p.w=im.naturalWidth;p.h=im.naturalHeight;n++;res()};im.onerror=()=>res();im.src=pu(p.t,al._R)})));
   if(n){try{await saveData(al._R);toast('已按横竖整理');render()}catch(e){}}
@@ -386,7 +415,7 @@ async function render(){
     // home
     if(!cfg.owner&&!admin)return a.innerHTML='<p class="mut">还没有设置仓库，请点右上角「管理员」。</p>';
     const tb=admin?`<div class="row" style="margin-bottom:12px"><button class="p" onclick="newAlbum()">新建相册</button><button onclick="loadData().then(render)">刷新</button>${sortSel()}</div>`:`<div class="row" style="margin-bottom:12px">${sortSel()}</div>`;
-    const cv=x=>{const c=x.photos.slice().sort((p,q)=>(q.r||0)-(p.r||0))[0];return c?im(c.t,'',x._R):'<div style="aspect-ratio:4/3;background:linear-gradient(135deg,#eaf3ff,#cfe4ff)"></div>'};
+    const cv=x=>{const c=x.photos.slice().sort((p,q)=>(q.r||0)-(p.r||0))[0];return c?im(c.t,'',x._R):'<div style="aspect-ratio:4/5;background:linear-gradient(135deg,#eaf3ff,#cfe4ff)"></div>'};
     a.innerHTML=`${tb}${view.err?`<div class="card"><b style="color:var(--bad)">相册读取失败</b><p>${esc(view.err)}</p>${diagHtml()}<button class="p" onclick="window.dataOK=0;render()">重试</button></div>`:''}<div class="albums">${sortAlbums(data.albums).map(x=>`<div class="card al" onclick="openAlbum('${x.id}')" style="padding:0">${cv(x)}${x.r?`<span class="rt">★${x.r}</span>`:''}<div class="ov"><b>${esc(x.name)}</b><span>${adate(x)} · ${x.photos.length} 张</span></div></div>`).join('')||(view.err?'':`<div class="card"><b>读到了数据，但里面没有相册</b><p class="mut">如果你确定建过相册，多半是读到了旧缓存，或相册保存时失败了。各线路读取情况：</p>${diagHtml()}</div>`)}</div><div class="card" id="usage" style="margin-top:14px"><span class="mut">正在读取占用…</span></div>`;showUsage();
   }catch(e){a.innerHTML=`<div class="card"><b style="color:var(--bad)">出错了</b><p>${esc(e.message)}</p></div>`}
 }
@@ -404,7 +433,7 @@ function albumView(a){
   window.upOpen=false;window.curAl=al;
   const pk=new Set(ls.g('pk_'+al.id,[]));list=sortPhotos(al.photos);
   a.innerHTML=`<div class="row" style="margin-bottom:10px"><button onclick="goBack()">返回</button><h2 style="margin:0;flex:1;min-width:120px;font-size:18px">${esc(al.name)}</h2><span id="ar">${stars(al.r||0,'rateAl')}</span></div>
-<div class="row" style="margin-bottom:12px"><span class="mut">${admin?`<input type="date" value="${adate(al)}" onchange="setDateV('${al.id}',this.value)" style="width:auto;padding:4px 8px">`:adate(al)} · ${al.photos.length} 张</span>${admin?`<button class="p" onclick="togUp()">上传照片</button><button onclick="renameAlbum('${al.id}')">改名</button><button class="d" onclick="delAlbum('${al.id}')">删除相册</button>`:''}</div>
+<div class="row" style="margin-bottom:12px"><span class="mut">${admin?`<input type="date" value="${adate(al)}" onchange="setDateV('${al.id}',this.value)" style="width:auto;padding:4px 8px">`:adate(al)} · ${al.photos.length} 张</span><button class="p" onclick="startShow()">幻灯片</button>${admin?`<button onclick="togUp()">上传照片</button><button onclick="renameAlbum('${al.id}')">改名</button><button class="d" onclick="delAlbum('${al.id}')">删除相册</button>`:''}</div>
 ${admin?`<div class="card" id="upbox" style="display:none"><div id="dz"><input type="file" id="fi" accept="image/*" multiple hidden><b>把图片拖到这里</b>，或 <a href="#" id="pick">点击选择</a>，或直接按 Ctrl+V 粘贴</div><div class="bar2"><i id="pb"></i></div><div class="mut" id="ps"></div></div>`:''}
 <div class="grid" id="gd"></div>${list.length?'':'<p class="mut">这个相册还没有照片。</p>'}`;
   mountGrid($('#gd'),list,(p,i)=>`<div class="ph" onclick="lb(${i})">${im(p.t,'',al._R)}${p.r?`<span class="rt">★${p.r}</span>`:''}${metaTxt(p)?`<span class="mt">${esc(metaTxt(p))}</span>`:''}</div>`);
@@ -457,13 +486,13 @@ function heart(id,i,el){
 function copyPicks(id){const s=ls.g('pk_'+id,[]).join('\n');if(!s)return toast('还没有选片');navigator.clipboard.writeText(s).then(()=>toast('已复制，发给摄影师即可'),()=>prompt('复制下面的清单',s))}
 function lb(i){
   cur=i;const p=list[i],im2=$('#lbi'),R=(findAl(p)||{})._R||PR();if(!$('#lb').classList.contains('show'))snd('open');$('#lb').classList.add('show');if(!(history.state&&history.state.lb))history.pushState({...(history.state||{}),lb:1},'');Z={s:1,x:0,y:0};zap();
-  im2.dataset.u=p.u;im2.dataset.n=0;im2.dataset.r=Math.max(0,RS.indexOf(R));im2.src=pu(p.u,R);im2.onerror=function(){imgFail(this)};lbBar();$('#lbs').classList.remove('on');$('#lbs').innerHTML='';if(cfg.api)loadSocial(p);
+  im2.dataset.u=p.u;im2.dataset.n=0;im2.dataset.r=Math.max(0,RS.indexOf(R));im2.style.opacity=0;im2.onload=function(){this.style.opacity=1;const nx=list[(cur+1)%list.length];if(nx)new Image().src=pu(nx.u,(findAl(nx)||{})._R||PR());if(window.showOn){clearTimeout(window.showT);window.showT=setTimeout(()=>lbn(1),3800)}};im2.onerror=function(){imgFail(this);this.style.opacity=1};im2.src=pu(p.u,R);lbBar();$('#lbs').classList.remove('on');$('#lbs').innerHTML='';if(cfg.api)loadSocial(p);
 }
 function lbBar(){const p=list[cur],r=p.r||0,al=view.t==='album',S=SC[skey(p)],rs=S&&S.ratings?Object.values(S.ratings):[],avg=rs.length?rs.reduce((a,b)=>a+b,0)/rs.length:0,mine=S&&user&&S.ratings&&S.ratings[user.login]||0,star=(f,n,c)=>[1,2,3,4,5].map(k=>`<button onclick="${f}(${k})" style="color:${c}">${k<=n?'★':'☆'}</button>`).join('');
   $('#lbb').innerHTML=(metaFull(p)?`<span class="lt" style="width:100%;text-align:center;font-weight:300;letter-spacing:.04em">${esc(metaFull(p))}</span>`:'')+(admin?`<div class="stars"><span class="lt">管理员评分</span>${star('rate',r,'#ffd36b')}</div>`:(r?`<span class="lt" style="align-self:center">管理员评分 ★${r}</span>`:''))
    +(cfg.api?`<div class="stars"><span class="lt">访客评分 ${rs.length?avg.toFixed(1)+'（'+rs.length+'人）':'暂无'}</span>${star('rateMe',mine,'#8fd0ff')}</div><button onclick="togCm()">留言${S?'（'+(S.comments||[]).length+'）':''}</button>`:'')
-   +`<button class="p" onclick="dl()">下载</button>`+(admin&&al?'<button onclick="editMeta()">资料</button>':'')+(admin&&al?'<button onclick="delPhoto()" style="color:#9cc9ff">删除</button>':'')}
-const hideLb=()=>{if($('#lb').classList.contains('show'))snd('close');$('#lb').classList.remove('show')},closeLb=()=>history.state&&history.state.lb?history.back():hideLb();
+   +(window.showMode?`<button onclick="togShow()">${window.showOn?'暂停':'播放'}</button>`:'')+`<button class="p" onclick="dl()">下载</button>`+(admin&&al?'<button onclick="editMeta()">资料</button>':'')+(admin&&al?'<button onclick="delPhoto()" style="color:#9cc9ff">删除</button>':'')}
+const hideLb=()=>{if($('#lb').classList.contains('show'))snd('close');window.showOn=false;window.showMode=false;clearTimeout(window.showT);if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});$('#lb').classList.remove('show')},closeLb=()=>history.state&&history.state.lb?history.back():hideLb();
 function rate(n){snd('star',n-1);const p=list[cur];p.r=p.r===n?0:n;lbBar();const al=findAl(p);if(al)queueSave(al._R)}
 const lbn=d=>{snd('nav');lb((cur+d+list.length)%list.length)};
 function heartLb(){const el=document.querySelectorAll('.heart')[cur];if(el)heart(view.id,cur,el)}
@@ -667,6 +696,12 @@ async function speedTest(){
   await probe();window.stBusy=0;
   if(mi!==old&&!$('#lb').classList.contains('show')&&(view.t==='home'||view.t==='rank')&&!window.busy)render();
 }
+/* ===== 深色模式 ===== */
+let theme=ls.g('pc_theme','auto');
+const isDark=()=>document.documentElement.dataset.theme==='dark';
+function applyTheme(){const d=theme==='dark'||(theme==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.theme=d?'dark':'light';const m=document.querySelector('meta[name=theme-color]');if(m)m.content=d?'#0e1217':'#ffffff'}
+function togTheme(){if(document.activeElement)document.activeElement.blur();theme=isDark()?'light':'dark';ls.s('pc_theme',theme);applyTheme();render()}
+applyTheme();
 /* ===== 启动 ===== */
 $('#logo').onclick=()=>go({t:'home'});
 {const hm=location.hash.match(/st=([^&]+)/);if(hm){sess=hm[1];ls.s('pc_st',sess);history.replaceState(null,'',location.pathname+location.search)}}
