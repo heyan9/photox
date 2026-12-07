@@ -1,6 +1,13 @@
 {
  "albums": [
   {
+   "id": "mxdenjsn",
+   "name": "丝绒荟小聚",
+   "photos": [],
+   "created": "2026-12-07T15:08:20.855Z",
+   "date": "2026-12-05"
+  },
+  {
    "id": "mx4rg6fg",
    "name": "长沙后湖西湖公园",
    "photos": [
@@ -3541,7 +3548,7 @@
    "r": 4
   }
  ],
- "ts": 1796178328294,
+ "ts": 1796656100855,
  "logo": "data/logo-mx47hkqk.png",
  "repos": []
 }
