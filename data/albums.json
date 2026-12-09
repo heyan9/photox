@@ -1,6 +1,31 @@
 {
  "albums": [
   {
+   "id": "mxg0u8j5",
+   "name": "湘阴湘江大桥",
+   "photos": [
+    {
+     "n": "DSC08479.jpg",
+     "u": "photos/mxg0u8j5/mxg0ue71onm.jpg",
+     "t": "photos/mxg0u8j5/mxg0ue71onm_t2.jpg",
+     "d": 1796814315837,
+     "v": 2,
+     "w": 2001,
+     "h": 3000,
+     "x": {
+      "cam": "ILCE-7RM2",
+      "t": 0.0004,
+      "f": 3.2,
+      "iso": 1250,
+      "fl": 33,
+      "lens": "E 28-200mm F2.8-5.6 A071"
+     }
+    }
+   ],
+   "created": "2026-12-09T11:04:56.753Z",
+   "date": "2026-09-15"
+  },
+  {
    "id": "mxg0j7z6",
    "name": "松雅湖户外",
    "photos": [
@@ -5399,7 +5424,7 @@
    "r": 4
   }
  ],
- "ts": 1796814279569,
+ "ts": 1796814315837,
  "logo": "data/logo-mx47hkqk.png",
  "repos": []
 }
