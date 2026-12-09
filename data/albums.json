@@ -1,6 +1,13 @@
 {
  "albums": [
   {
+   "id": "mxg0j7z6",
+   "name": "松雅湖户外",
+   "photos": [],
+   "created": "2026-12-09T10:56:22.818Z",
+   "date": "2026-12-06"
+  },
+  {
    "id": "mxdenjsn",
    "name": "丝绒荟小聚",
    "photos": [
@@ -5069,7 +5076,7 @@
    "r": 4
   }
  ],
- "ts": 1796690787370,
+ "ts": 1796813782818,
  "logo": "data/logo-mx47hkqk.png",
  "repos": []
 }
