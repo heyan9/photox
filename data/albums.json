@@ -3,7 +3,212 @@
   {
    "id": "my62wlqc",
    "name": "烈士公园+大泽湖户外",
-   "photos": [],
+   "photos": [
+    {
+     "n": "DSC09342.jpg",
+     "u": "photos/my62wlqc/my63lp057t5.jpg",
+     "t": "photos/my62wlqc/my63lp057t5_t2.jpg",
+     "d": 1798391069326,
+     "v": 2,
+     "w": 2002,
+     "h": 3000,
+     "x": {
+      "cam": "ILCE-7RM2",
+      "t": 0.00625,
+      "f": 5.6,
+      "iso": 400,
+      "fl": 29,
+      "lens": "E 28-200mm F2.8-5.6 A071"
+     }
+    },
+    {
+     "n": "DSC09346.jpg",
+     "u": "photos/my62wlqc/my63ly1av8o.jpg",
+     "t": "photos/my62wlqc/my63ly1av8o_t2.jpg",
+     "d": 1798391078553,
+     "v": 2,
+     "w": 2001,
+     "h": 3000,
+     "x": {
+      "cam": "ILCE-7RM2",
+      "t": 0.00625,
+      "f": 5.6,
+      "iso": 125,
+      "fl": 49,
+      "lens": "E 28-200mm F2.8-5.6 A071"
+     }
+    },
+    {
+     "n": "DSC09348.jpg",
+     "u": "photos/my62wlqc/my63m55lfvs.jpg",
+     "t": "photos/my62wlqc/my63m55lfvs_t2.jpg",
+     "d": 1798391088598,
+     "v": 2,
+     "w": 3000,
+     "h": 2085,
+     "x": {
+      "cam": "ILCE-7RM2",
+      "t": 0.00625,
+      "f": 5.6,
+      "iso": 160,
+      "fl": 34,
+      "lens": "E 28-200mm F2.8-5.6 A071"
+     }
+    },
+    {
+     "n": "DSC09353.jpg",
+     "u": "photos/my62wlqc/my63mcwmka5.jpg",
+     "t": "photos/my62wlqc/my63mcwmka5_t2.jpg",
+     "d": 1798391098435,
+     "v": 2,
+     "w": 2186,
+     "h": 3000,
+     "x": {
+      "cam": "ILCE-7RM2",
+      "t": 0.00625,
+      "f": 5.6,
+      "iso": 125,
+      "fl": 66,
+      "lens": "E 28-200mm F2.8-5.6 A071"
+     }
+    },
+    {
+     "n": "DSC09358.jpg",
+     "u": "photos/my62wlqc/my63mkhvo57.jpg",
+     "t": "photos/my62wlqc/my63mkhvo57_t2.jpg",
+     "d": 1798391108684,
+     "v": 2,
+     "w": 2001,
+     "h": 3000,
+     "x": {
+      "cam": "ILCE-7RM2",
+      "t": 0.005,
+      "f": 5.6,
+      "iso": 250,
+      "fl": 60,
+      "lens": "E 28-200mm F2.8-5.6 A071"
+     }
+    },
+    {
+     "n": "DSC09363.jpg",
+     "u": "photos/my62wlqc/my63msek0mn.jpg",
+     "t": "photos/my62wlqc/my63msek0mn_t2.jpg",
+     "d": 1798391119349,
+     "v": 2,
+     "w": 2001,
+     "h": 3000,
+     "x": {
+      "cam": "ILCE-7RM2",
+      "t": 0.004,
+      "f": 5.6,
+      "iso": 400,
+      "fl": 36,
+      "lens": "E 28-200mm F2.8-5.6 A071"
+     }
+    },
+    {
+     "n": "DSC09367.jpg",
+     "u": "photos/my62wlqc/my63n0mtwii.jpg",
+     "t": "photos/my62wlqc/my63n0mtwii_t2.jpg",
+     "d": 1798391128571,
+     "v": 2,
+     "w": 2001,
+     "h": 3000,
+     "x": {
+      "cam": "ILCE-7RM2",
+      "t": 0.004,
+      "f": 5.6,
+      "iso": 250,
+      "fl": 41,
+      "lens": "E 28-200mm F2.8-5.6 A071"
+     }
+    },
+    {
+     "n": "DSC09369.jpg",
+     "u": "photos/my62wlqc/my63n7qz838.jpg",
+     "t": "photos/my62wlqc/my63n7qz838_t2.jpg",
+     "d": 1798391137943,
+     "v": 2,
+     "w": 2001,
+     "h": 3000,
+     "x": {
+      "cam": "ILCE-7RM2",
+      "t": 0.004,
+      "f": 5.6,
+      "iso": 250,
+      "fl": 40,
+      "lens": "E 28-200mm F2.8-5.6 A071"
+     }
+    },
+    {
+     "n": "DSC09374.jpg",
+     "u": "photos/my62wlqc/my63nezbwfu.jpg",
+     "t": "photos/my62wlqc/my63nezbwfu_t2.jpg",
+     "d": 1798391145383,
+     "v": 2,
+     "w": 2001,
+     "h": 3000,
+     "x": {
+      "cam": "ILCE-7RM2",
+      "t": 0.004,
+      "f": 5.6,
+      "iso": 200,
+      "fl": 72,
+      "lens": "E 28-200mm F2.8-5.6 A071"
+     }
+    },
+    {
+     "n": "DSC09379.jpg",
+     "u": "photos/my62wlqc/my63nkpz6ki.jpg",
+     "t": "photos/my62wlqc/my63nkpz6ki_t2.jpg",
+     "d": 1798391154387,
+     "v": 2,
+     "w": 2001,
+     "h": 3000,
+     "x": {
+      "cam": "ILCE-7RM2",
+      "t": 0.004,
+      "f": 5.6,
+      "iso": 200,
+      "fl": 46,
+      "lens": "E 28-200mm F2.8-5.6 A071"
+     }
+    },
+    {
+     "n": "DSC09384.jpg",
+     "u": "photos/my62wlqc/my63nro3xlr.jpg",
+     "t": "photos/my62wlqc/my63nro3xlr_t2.jpg",
+     "d": 1798391164411,
+     "v": 2,
+     "w": 2001,
+     "h": 3000,
+     "x": {
+      "cam": "ILCE-7RM2",
+      "t": 0.004,
+      "f": 5.6,
+      "iso": 1000,
+      "fl": 57,
+      "lens": "E 28-200mm F2.8-5.6 A071"
+     }
+    },
+    {
+     "n": "DSC09385.jpg",
+     "u": "photos/my62wlqc/my63nzek2gb.jpg",
+     "t": "photos/my62wlqc/my63nzek2gb_t2.jpg",
+     "d": 1798391174162,
+     "v": 2,
+     "w": 2269,
+     "h": 3000,
+     "x": {
+      "cam": "ILCE-7RM2",
+      "t": 0.004,
+      "f": 5.6,
+      "iso": 640,
+      "fl": 74,
+      "lens": "E 28-200mm F2.8-5.6 A071"
+     }
+    }
+   ],
    "created": "2026-12-27T16:44:46.980Z",
    "date": "2026-12-28"
   },
@@ -6310,7 +6515,7 @@
    "r": 4
   }
  ],
- "ts": 1798389886980,
+ "ts": 1798391183045,
  "logo": "data/logo-mx47hkqk.png",
  "repos": []
 }
